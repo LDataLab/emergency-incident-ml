@@ -1,0 +1,55 @@
+---
+title: "Exploración de emergencias"
+subtitle: "Base `clean.emergencias` (DuckDB)"
+lang: es
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+## Datos
+
+El reporte usa la tabla limpia `clean.emergencias`, construida a partir de `emergencias.csv`. Contiene **124,261** emergencias registradas entre el **31 de diciembre de 2021** y el **29 de febrero de 2024**.
+
+Algunas cifras clave:
+
+- Duración mediana de la emergencia: **187 minutos** (p90: 252 minutos).
+- Se excluyen **5,618** registros (4.5%) con duración fuera de 0 a 1,440 minutos para las gráficas de duración.
+- El canal más frecuente es la llamada al 911, con **89.6%** de los casos.
+- La alcaldía de inicio y la de cierre coinciden en **99.4%** de los casos.
+
+## Tipos y clasificación
+
+![Top 10 tipos de incidente y clasificación de la emergencia](imgs/categoricas.png){#fig-categoricas}
+
+Los incidentes de tipo **Accidente** dominan la base, con 110,888 registros. En clasificación, **Urgencias médicas** representa 51.0% de los casos y **Emergencia**, 48.9%. Los casos de **Delito** y **Falsa alarma** son muy pocos (97 y 32).
+
+## Tendencia temporal
+
+![Emergencias por mes](imgs/tendencia_mensual.png){#fig-mensual}
+
+Se excluye diciembre de 2021, que solo contiene un día de registros.
+
+## Patrón por día y hora
+
+![Emergencias por día de la semana y hora](imgs/calor_dia_hora.png){#fig-calor}
+
+## Canal de entrada y clasificación
+
+![Proporción de clasificación dentro de cada canal de entrada](imgs/clasificacion_por_canal.png){#fig-canal}
+
+## Alcaldías
+
+![Emergencias por alcaldía de inicio](imgs/emergencias_por_alcaldia.png){#fig-alcaldia}
+
+**Iztapalapa** concentra el mayor número de emergencias, con 20,199 registros.
+
+![Proporción de tipo de incidente dentro de cada alcaldía](imgs/tipo_por_alcaldia.png){#fig-tipo-alcaldia}
+
+![Ubicación de una muestra de 30,000 emergencias](imgs/mapa_ubicacion.png){#fig-mapa}
+
+## Duración
+
+![Distribución y duración por clasificación](imgs/duracion.png){#fig-duracion}
