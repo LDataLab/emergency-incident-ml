@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Data Science Project"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+    "jupyter>=1.1.1",
+]
 
 
 
