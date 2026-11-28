@@ -11,4 +11,4 @@ Este sitio presenta una exploración de los incidentes de emergencia registrados
 
 El análisis cubre tipos de incidente, tendencia temporal, canales de entrada, alcaldías, ubicación y duración de las emergencias.
 
-[Ver el reporte completo](reporte.html)
+[Ver el reporte completo](docs/reporte.html)

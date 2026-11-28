@@ -158,3 +158,6 @@ desktop.ini
 *.tmp
 *.bak
 
+
+/.quarto/
+**/*.quarto_ipynb
