@@ -1,0 +1,14 @@
+---
+title: "Emergencias CDMX"
+subtitle: "Exploración de incidentes de emergencia"
+lang: es
+format:
+  html:
+    embed-resources: true
+---
+
+Este sitio presenta una exploración de los incidentes de emergencia registrados en la Ciudad de México entre diciembre de 2021 y febrero de 2024.
+
+El análisis cubre tipos de incidente, tendencia temporal, canales de entrada, alcaldías, ubicación y duración de las emergencias.
+
+[Ver el reporte completo](reporte.html)
