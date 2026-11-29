@@ -14,6 +14,8 @@ website:
     contents:
       - section: "**Documentos**"
         contents:
+          - text: "Presentación"
+            href: docs/presentacion.html
           - text: "Análisis exploratorio"
             href: docs/reporte.html
 

@@ -34,12 +34,12 @@ El análisis cubre tipos de incidente, tendencia temporal, canales de entrada, a
 ::: {.callout-tip collapse="false"}
 ## Análisis exploratorio
 
-[- Reporte ](docs/reporte.html)
+[Reporte](docs/reporte.html)
 :::
 
 ::: {.callout-tip collapse="false"}
 ## Aprendizaje de máquina
 
-[- Reporte ](docs/reporte.html)
+Próximamente.
 :::
 
