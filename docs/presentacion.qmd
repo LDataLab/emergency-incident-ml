@@ -1,6 +1,6 @@
 ---
 title: "Machine Learning para Políticas Públicas"
-subtitle: "Material 02"
+subtitle: "Formulación de proyectos, modelado y métricas"
 
 format: clean-revealjs
 html-math-method:
@@ -18,7 +18,1079 @@ date: today
 execute:
   freeze: auto
 
-bibliography: references.bib
+bibliography: ../references.bib
 ---
 
+# Introducción {background-color="#fdede8"}
 
+## Un proyecto bien formulado tiene más probabilidad de usarse
+
+- Un proyecto bien definido aumenta la probabilidad de que el trabajo sea usado por la organización y tenga impacto
+- Permite que todos discutan, lleguen a acuerdos y se enfoquen en metas tangibles
+- **Comenzamos con el problema, no con los datos**
+
+> Desafortunadamente los proyectos no vienen como problemas definidos
+
+::: {.notes}
+Idea central de la sesión: la mayoría de los fracasos de un proyecto de ML en el sector público no son de algoritmo, son de formulación. Si el problema no está bien definido, ningún modelo lo arregla.
+:::
+
+## Definir el alcance es un proceso iterativo
+
+- Involucra a distintos tipos de personas
+- Se refina con el tiempo y cambia con los resultados de fases posteriores
+- Se enfoca en lo accionable y en resultados con beneficio para la sociedad
+- Lleva tiempo: alrededor de 3 meses de manera inicial
+
+![Tomado de @rodolfaExperienceCenteredApproachTraining2019](imgs/Lecture2-Scoping1.png)
+
+::: {.notes}
+El scoping no termina antes de modelar. Se revisa cada vez que aparece información nueva, por ejemplo al descubrir que un dato no existe o que la acción no es posible con los recursos disponibles.
+:::
+
+## Forecasting vs. ciencia de datos
+
+> Mientras el *forecasting* estima cuántos celulares se venderán el próximo mes en la CDMX, la ciencia de datos identifica qué personas específicas tienen mayor probabilidad de comprarlo.
+
+- **Forecasting:** métricas agregadas o promedios para poblaciones completas
+- **Ciencia de datos:** decisiones a nivel individual, sobre entidades identificables que, al intervenir en ellas, resuelven el problema
+
+::: {.notes}
+Para política pública esta distinción importa: la mayoría de las decisiones de un gobierno se toman sobre casos concretos (qué vivienda inspeccionar, a qué estudiante acompañar), no sobre promedios.
+:::
+
+# Formulación del proyecto {background-color="#fdede8"}
+
+## Proceso de scoping orientado a la acción y a las metas
+
+![](imgs/proceso_scoping_scopeaton.png)
+
+::: {.notes}
+Las conversaciones comienzan con los problemas de la organización. Por ejemplo, en el caso de asistencia de renta:
+
+- *Los fondos para el programa de asistencia de renta se reducirán significativamente. ¿Cómo dirigimos los fondos limitados a quienes más los necesitan?*
+- *El desalojo es una vía conocida hacia el sinhogarismo. ¿Podemos usar la asistencia de renta como herramienta de prevención?*
+- *El programa actual requiere que los inquilinos en riesgo inicien el contacto. ¿Podemos ofrecer ayuda proactivamente?*
+:::
+
+## Resultado del scoping: ejemplo de asistencia de renta
+
+![](imgs/scoping_results.png)
+
+::: {.notes}
+Así se ve el resultado de un scoping completo, con los cinco componentes que vamos a revisar en esta sesión:
+
+- **Metas:** minimizar el sinhogarismo entre inquilinos que enfrentan desalojo; maximizar la asignación de recursos a quienes quedarían sin hogar; minimizar disparidades entre grupos demográficos.
+- **Acciones:** realizar alcance proactivo y proporcionar asistencia de renta.
+- **Datos:** datos administrativos a nivel individual (demografía, casos de desalojo, servicios para personas sin hogar, salud mental, programas del condado, estado y federación).
+- **Análisis:** predecir qué inquilinos tienen mayor probabilidad de interactuar con el sistema de personas sin hogar, y cuáles permanecerán en vivienda estable con asistencia.
+- **Ética:** protección de datos sensibles, grupos desproporcionadamente afectados, compensaciones entre eficiencia y equidad, transparencia hacia comunidades, limitaciones de datos (no captura desalojos no judiciales) y errores del modelo que dejen fuera a personas vulnerables.
+:::
+
+## Criterios para un proyecto con impacto social
+
+![](imgs/criterios.png)
+
+## Entendiendo el problema
+
+- ¿Cuál es la magnitud del problema? ¿A quién afecta y cuánto?
+- ¿A qué problema se enfrenta la organización y por qué es prioridad?
+    - ¿Cómo lo ha abordado en el pasado y en el presente?
+- ¿Quiénes son los actores involucrados y cómo deben participar?
+    - Tomadores de decisiones, equipo de datos, usuarios, comunidad afectada
+
+**Para este paso busca conocer:**
+
+- La organización (y las personas)
+- El problema y por qué es importante
+- Cómo se resuelve hoy (si es que se resuelve)
+- Problemas éticos que deban considerarse desde el inicio
+
+::: {.callout-tip}
+### Ejemplo
+Una universidad ha detectado tasas bajas de graduación.
+:::
+
+## 1. Determinar **metas**
+
+Es el resultado **concreto, específico y medible** que, de alcanzarse, resuelve el problema.
+
+- ¿Qué resultados cambiarían si el proyecto tuviera éxito?
+- ¿Qué limitaciones enfrenta la organización para alcanzarlas?
+- ¿Quiénes están interesados en esa meta?
+- Puede haber varias: ¿cuáles son prioritarias?
+
+::: {.callout-important}
+**La meta NO es construir un modelo, hacer un mapa, un panel o una predicción.**
+Las soluciones técnicas son el *medio*, no la meta.
+:::
+
+::: {.notes}
+Prueba práctica: quita mentalmente el modelo del enunciado. Si la meta desaparece con él, estás describiendo el análisis.
+
+- ~~"Construir un modelo que prediga deserción escolar"~~ → sin modelo, no hay nada
+- "Reducir la tasa de deserción escolar" → sigue teniendo sentido sin el modelo
+:::
+
+## Las metas se refinan de lo abstracto a lo concreto
+
+- Las metas deben mejorar, maximizar, incrementar, disminuir, mitigar o reducir un resultado o métrica relevante
+
+::: {.callout-tip}
+### Ejemplo
+Mejorar la educación → aumentar el número de estudiantes que se gradúan a tiempo
+:::
+
+::: {.notes}
+Metas de asistencia de renta, de lo general a lo específico:
+
+- Asignar mejor la asistencia de renta
+- Asignar asistencia a quienes van a quedar sin hogar
+- Maximizar la reducción del sinhogarismo
+- Minimizar las disparidades en la asignación de asistencia
+- Minimizar las disparidades en los resultados causados por el sinhogarismo
+
+Pregunta para el equipo: ¿qué pesa más, eficiencia, efectividad o equidad? No hay una respuesta técnica: es una decisión política que la organización debe tomar antes de que empiece el análisis.
+:::
+
+## Eficiencia, efectividad y equidad: la tensión
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.callout-warning}
+**Lo que puede salir mal**
+
+Un modelo que maximiza **eficiencia** concentra recursos donde la señal de riesgo es más clara, que suelen ser los grupos mejor representados en los datos, no los más vulnerables.
+
+Un modelo que maximiza **equidad** puede intervenir donde la probabilidad de cambiar el resultado es baja, sacrificando eficiencia.
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.callout-tip}
+**El rol del scoping**
+
+Hacer visible la tensión **antes** del análisis.
+
+- ¿Qué pesa más para la organización?
+- ¿Hay grupos que no deben quedar fuera, sin importar el costo?
+- ¿Cómo mediremos si la meta de equidad se cumplió?
+:::
+
+:::
+::::
+
+::: {.notes}
+Un modelo con 90% de accuracy puede acertar el 100% de las veces para un grupo y el 70% para otro. Ese problema de equidad no aparece en el número global. Retomaremos esto en la sección de métricas de equidad.
+:::
+
+## Ejercicio: ¿cuáles son metas razonables?
+
+- Mejorar la calidad educativa en las escuelas públicas de la Ciudad de México
+- Minimizar el tiempo de espera de los pacientes en urgencias
+- Crear una plataforma de monitoreo de calidad del aire
+- Disminuir el número de personas que terminan en situación de calle
+- Construir un sistema de alerta temprana
+- Implementar un modelo de machine learning para seleccionar casas en riesgo de caerse
+
+::: {.notes}
+Respuestas sugeridas:
+
+- ~~Mejorar la calidad educativa~~ *(muy abstracta)*
+- Minimizar el tiempo de espera en urgencias ✓
+- ~~Plataforma de monitoreo de calidad del aire~~ *(es medio, no meta)*
+- Disminuir personas en situación de calle ✓
+- ~~Sistema de alerta temprana~~ *(es medio, no meta)*
+- ~~Modelo de ML para seleccionar casas~~ *(es el análisis, no la meta)*
+:::
+
+## Checklist para metas
+
+- [ ] Trata sobre **resultados e impacto**, no sobre hacer algo (construir un modelo, mapa o panel)
+- [ ] Si se cumple, ¿mejora la vida de las personas afectadas?
+- [ ] Es concreta, específica y medible
+- [ ] Conoces sus limitaciones (por ejemplo, recursos)
+- [ ] Tiene metas explícitas de eficiencia, efectividad y equidad
+- [ ] Se discutieron sus problemas éticos
+
+## 2. Identificar **acciones**
+
+> En ciencia de datos el trabajo solo tiene impacto si es accionable.
+
+- Es la actividad, intervención o programa que la organización ejecutará
+- **Existe antes del modelo**: el modelo solo decide *a quién*, *cuándo* o *dónde* aplicarla
+- El rol del sistema de datos es **informar esas acciones**
+
+::: {.callout-tip}
+### Ejemplo
+1. Inscribir al estudiante en un programa de apoyo existente
+2. Asignarle orientación con una trabajadora social
+3. Crear un nuevo programa si ninguno cubre su situación
+:::
+
+::: {.notes}
+Si la organización no tiene ninguna acción actual, es una señal de alerta: el proyecto puede no estar listo para implementarse, o la acción tendría que diseñarse desde cero, lo cual es mucho más difícil.
+:::
+
+## Cada acción se conecta con una meta
+
+- Inspeccionar viviendas en busca de riesgos de plomo, **para prevenir el envenenamiento por plomo**
+- Mantenimiento preventivo de tuberías, **para prevenir fugas de agua**
+- Inscribir estudiantes en programas extracurriculares, **para apoyar su graduación a tiempo**
+- Revisión médica prioritaria, **para prevenir complicaciones en el embarazo**
+- Asistencia de renta, **para reducir personas en situación de calle**
+
+## Identificando acciones que ayudan a alcanzar la meta
+
+1. Enumera las intervenciones a las que ya tiene acceso la organización
+2. Identifica cómo esas acciones impactan las metas
+3. Profundiza en cada acción:
+    - ¿Quién toma la acción?
+    - ¿Es algo que ya hacen o algo nuevo?
+    - ¿Quién es afectado por ella?
+    - ¿Hay restricciones de recursos?
+    - ¿Hay problemas éticos?
+
+::: {.notes}
+Revisando el ejemplo de asistencia de renta:
+
+- **¿Quién actúa?** La agencia y sus organizaciones asociadas.
+- **¿Existente o nueva?** El programa existe; el alcance proactivo es nuevo.
+- **¿A quién afecta?** Personas con casos de desalojo.
+- **Restricciones:** recursos para contactar unas 30 personas por semana, fondos limitados, sin control sobre los criterios de elegibilidad.
+- **Ética:** ¿cómo ayudar a personas en riesgo que no son elegibles?
+:::
+
+## 3. Fuentes de **datos**
+
+> ¿Qué datos tenemos que pueden ayudar a informar acciones que alcancen nuestras metas?
+
+![](imgs/adquision_datos.png)
+
+## ¿Qué datos necesitas?
+
+- Suficientes datos históricos y confiables
+- Capturan el resultado que nos importa, **no un proxy conveniente**
+- Permiten identificar la cohorte: ¿sobre quiénes mediremos el éxito?
+- Tienen la **misma granularidad que la acción**: si la acción es sobre una persona, necesitamos datos a nivel individual
+
+::: {.notes}
+Error muy común: construir un modelo con datos agregados (nivel escuela o municipio) cuando la acción se toma sobre individuos, o al revés.
+
+Ejemplo de deserción: si la tutoría se asigna una vez por semestre, necesitas datos disponibles *antes* de esa decisión. Un modelo que predice con datos del semestre que ya terminó llega tarde para la acción.
+
+¿Qué pasa si los datos para medir la meta solo existen con un año de retraso? ¿Sigue siendo útil el proyecto?
+:::
+
+## 4. Análisis: ¿qué tipo de información necesitamos?
+
+El análisis es la implementación técnica que conecta los datos con la acción. **No es la meta del proyecto.**
+
+| **Tipo** | **Pregunta clave** | **Ejemplo** |
+|---|---|---|
+| **Descripción** | ¿Qué ha pasado? | ¿Cuántos estudiantes desertaron el semestre pasado? |
+| **Detección** | ¿Qué es inusual? | ¿Qué estudiantes presentan una caída atípica en asistencia? |
+| **Predicción** | ¿Qué pasará? | ¿Qué estudiantes tienen mayor riesgo de no graduarse? |
+| **Optimización** | ¿Qué conviene hacer? | ¿A qué estudiantes asignar los pocos tutores disponibles? |
+| **Inferencia causal** | ¿Qué funciona? | ¿La tutoría realmente redujo la deserción? |
+
+::: {.notes}
+Predecir quién desertará no dice si la intervención funcionó; para eso se necesita diseño causal. En política pública esta distinción tiene consecuencias reales.
+
+Un proyecto suele combinar varios tipos. Para asistencia de renta:
+
+- ¿Quién enfrenta desalojo hoy? → Detección
+- ¿Quién está en riesgo de sinhogarismo futuro? → Predicción
+- ¿Quién permanecerá en vivienda estable con asistencia? → Inferencia causal
+- ¿Cuál es la asignación óptima de fondos limitados? → Optimización
+:::
+
+## Checklist para análisis
+
+- [ ] ¿El análisis informa una acción?
+- [ ] ¿Qué tipo de análisis es?
+- [ ] ¿Tenemos datos para realizarlo y validarlo?
+- [ ] ¿Cuáles son los problemas éticos? ¿Qué pasa si el análisis produce información incorrecta para algunos grupos?
+
+## Problemas éticos desde el inicio
+
+**Privacidad y propiedad de los datos**
+
+- ¿Son datos personales identificables? ¿Cómo se protegen?
+- ¿Las personas saben que se usan sus datos? ¿Tienen permiso? ¿Pueden optar por no participar?
+
+**Transparencia**
+
+- ¿Las personas afectadas saben por qué y si están siendo "seleccionadas"?
+- ¿Qué recurso tienen para impugnar una decisión?
+
+**Equidad y responsabilidad**
+
+- ¿Hay grupos para los que hay que asegurar equidad? ¿Cómo la definimos y medimos?
+- ¿Quiénes son responsables de cada decisión?
+
+::: {.notes}
+La prueba del periódico: ¿saldría en la portada del periódico nacional si se enteraran de lo que estás haciendo? Es un punto de partida para la discusión, no un criterio definitivo: no todo lo correcto pasa la prueba, ni todo lo que la pasa es correcto.
+
+Los problemas éticos están presentes en todo el proceso de scoping. Aquí los listamos para identificar los que deben discutirse desde el principio.
+:::
+
+## Resumen del scoping
+
+![](imgs/resumen_project_scope.png)
+
+## Ejemplo completo: graduación universitaria
+
+- **0. Problema:** tasas bajas de graduación en una universidad
+- **1. Meta:** aumentar el número de estudiantes que se gradúan a tiempo
+- **2. Acción:** orientación personalizada con trabajadoras sociales antes del tercer semestre
+- **3. Datos:** créditos aprobados, promedio, tipo de institución de origen, fecha de ingreso
+- **4. Análisis:** predecir qué estudiantes tienen mayor riesgo de no graduarse en los próximos dos semestres
+- **5. Ética:** ¿el modelo penaliza a estudiantes de escuelas públicas o de regiones específicas? ¿Saben los estudiantes que existe este sistema?
+
+# Formulación analítica y elementos de modelado {background-color="#fdede8"}
+
+## De política pública a análisis
+
+![](imgs/pipelinesp.png)
+
+::: {.notes}
+Antes de elegir algoritmos o datos hay que responder una pregunta más básica: **¿cómo traducimos el problema de política pública a algo que podamos resolver con ML?**
+
+El alcance define metas y acciones. La formulación analítica traduce esas metas a un problema concreto y medible: detallado, específico (quién, cuándo y para qué acción) y conectado con el uso real del sistema.
+:::
+
+## Formulación analítica
+
+Además de metas y acciones bien definidas, debemos responder:
+
+- ¿Qué tipo de análisis haremos? *Descriptivo, predicción, clasificación, optimización*
+- ¿Cuáles son las entidades relevantes? ¿Cómo identificamos la cohorte?
+    - Parte importante del análisis exploratorio
+    - ¿Qué eventos tiene cada entidad?
+- ¿Cómo definimos la etiqueta que queremos predecir?
+    - ¿Qué tan en el futuro queremos predecir?
+
+## Alcance del proyecto: graduados
+
+| | |
+|---|---|
+| **Problema** | Tasas bajas de graduación en una universidad |
+| **Meta** | Aumentar el número de estudiantes que se gradúan a tiempo |
+| **Acción** | Orientación personalizada con trabajadoras sociales |
+| **Datos** | Base de datos de estudiantes y su historial académico |
+| **Análisis** | **Predecir** qué estudiantes tienen menor probabilidad de graduarse |
+
+## Formulación analítica: graduados
+
+> **El primer día de cada semestre**, para **todos los estudiantes inscritos en licenciatura**, podemos identificar a los **100 estudiantes** con **mayor riesgo de no graduarse en los siguientes 3 años**, para **canalizarlos con trabajadores sociales**.
+
+- **Frecuencia de actualización:** cada cuándo se necesita la información
+- **Cohorte:** entidades sobre las que se predice
+- **Unidad y tamaño de la acción:** a cuántas entidades se puede intervenir
+- **Resultado del análisis:** el evento que el modelo intenta anticipar
+- **Acción:** la intervención que se tomará con base en el resultado
+
+## Alcance del proyecto: techos en riesgo
+
+| | |
+|---|---|
+| **Problema** | Edificios abandonados generan daños estructurales en viviendas vecinas |
+| **Meta** | Reducir el número de casas con daño estructural |
+| **Acción** | Inspecciones preventivas para determinar demolición, estabilización u otras reparaciones |
+| **Datos** | Imágenes aéreas, datos administrativos, historial de inspecciones |
+| **Análisis** | Predecir las propiedades con mayor riesgo de derrumbe |
+
+## Formulación analítica: techos en riesgo
+
+> **Cada año**, al recibir nuevas imágenes aéreas, para **todas las manzanas de la ciudad de Baltimore**, podemos identificar las **1,000 propiedades** con **mayor riesgo de daño estructural en techos**, para que **se manden inspectores** a revisar la estructura a detalle.
+
+::: {.notes}
+Los mismos cinco componentes aplicados a otro caso: frecuencia (cada año), cohorte (todas las manzanas), tamaño de la acción (1,000 propiedades, restricción de inspectores), resultado (daño estructural) y acción (inspección).
+:::
+
+## Cómo resolver un problema de predicción
+
+1. Define y crea las filas: la **unidad de predicción**
+2. Define y crea la **etiqueta** (qué evento y cuándo)
+3. Define y crea los **predictores** (*features*)
+4. Crea los *datasets* de **entrenamiento** y **validación**
+5. Entrena los modelos con los datos de **entrenamiento**
+6. Valida los modelos con los datos de **validación**
+7. Selecciona el "mejor" modelo
+
+::: {.callout-note}
+Esto es más sencillo si la formulación analítica ya está lista.
+:::
+
+## Unidad de predicción y etiqueta
+
+- ¿*Sobre quién* o *qué* se predice? La cohorte, un conjunto de entidades
+- ¿*Qué* queremos saber del futuro?
+- La etiqueta también necesita un **momento**: la **fecha de corte** (*as_of_date*)
+    - Todo lo que el modelo usa debe ser anterior a esa fecha
+
+::: {.callout-tip}
+### Ejemplo: graduados
+La fecha de corte es el inicio del semestre. El modelo solo puede usar información anterior a ese día.
+:::
+
+::: {.notes}
+La etiqueta desencadena la acción: qué instalaciones inspeccionar, qué techos revisar, qué estudiantes recibirán atención personalizada. Si la etiqueta no está ligada a una acción, el modelo no tiene a dónde llevar sus resultados.
+:::
+
+## Predictores (*features*)
+
+- Son todas las variables que describen a la entidad y que se usan para predecir
+- A diferencia de la estadística tradicional, en ML no se eligen unos pocos con cuidado: el sistema puede manejar **cientos o miles**
+- Se reconocen en el análisis exploratorio (EDA y GEDA)
+
+| Tipo | Ejemplos (estudiantes) |
+|---|---|
+| Académico | promedio, créditos cursados, materias reprobadas |
+| Comportamiento | asistencia, cambios de carrera, bajas temporales |
+| Contexto | tipo de universidad, modalidad, año de ingreso |
+
+## ¿Contra qué comparamos el modelo?
+
+Un modelo no se evalúa en el vacío: sus resultados siempre son relativos a algo. Antes de modelar necesitamos saber:
+
+1. **¿Qué tan frecuente es el fenómeno?** → *tasa base* (*baserate*)
+2. **¿Qué tan bien se resuelve hoy, sin modelo?** → *línea base* (*baseline*)
+
+## Tasa base (*baserate*)
+
+Qué tan frecuente es el evento que queremos predecir, históricamente:
+
+- El 15% de los estudiantes no se ha graduado
+- El 30% de los contenedores requiere servicio
+- El 8% de los techos presenta daño estructural por año
+
+. . .
+
+Nos sirve para:
+
+- **Entender la dificultad**: un evento muy raro es más difícil de predecir
+- **Estimar el impacto potencial**: ¿cuántos casos podríamos atender si mejoramos la detección?
+
+## Línea base (*baseline*)
+
+Es la referencia de lo que se hace hoy. **Es contra lo que se compararán los modelos.**
+
+- Consignatarios que históricamente han recibido más servicio
+- Inspecciones basadas en **un solo atributo** (por ejemplo, solo edificios antiguos)
+- Una **regla heurística** (por ejemplo, si no ha pagado en 6 meses)
+- **Nada**: no existe ningún sistema de alerta hoy
+
+::: {.callout-caution}
+### Si el modelo no supera la línea base, no justifica su implementación.
+
+Imagina que la universidad identifica estudiantes en riesgo con una sola regla: *"promedio menor a 7 en el primer semestre"*, y detecta al 40% de los que no se gradúan. Si nuestro modelo, después de meses de trabajo, detecta al 38%, **no aporta valor**.
+:::
+
+::: {.notes}
+En un sistema de detección de fraude, si hoy se detecta con una regla (transacciones mayores a $10,000 se marcan como sospechosas), la efectividad del modelo debe superar esa regla para justificar su uso.
+:::
+
+## Tasa base y línea base
+
+| | Tasa base (*baserate*) | Línea base (*baseline*) |
+|---|---|---|
+| **Pregunta** | ¿Qué tan frecuente es el evento? | ¿Qué tan bien se resuelve hoy? |
+| **Ejemplo** | 15% de estudiantes no se gradúa | No existe sistema de alerta |
+| **Nos dice** | Qué tan **difícil** es el problema | Qué tan **útil** debe ser el modelo |
+| **Es la cantidad que...** | queremos **afectar** con la acción | usamos para **medir** la mejora del modelo |
+
+# Validación temporal {background-color="#fdede8"}
+
+> El tiempo importa
+
+## La pregunta central del ML
+
+Hasta aquí hemos definido la unidad de predicción, la etiqueta, los predictores y la línea base. Ahora la pregunta central:
+
+> **¿Cómo sabemos que el modelo funcionará cuando lo usemos con datos que nunca ha visto?**
+
+El modelo aprende patrones de una tabla donde cada fila es una entidad y cada columna un predictor:
+
+| ID | Promedio | Créditos | Asistencia | ... | ¿Se graduó? |
+|---|---|---|---|---|---|
+| 1 | 8.5 | 40 | 90% | ... | Sí |
+| 2 | 6.2 | 28 | 61% | ... | No |
+| 3 | 9.1 | 45 | 95% | ... | Sí |
+| 4 | 5.8 | 20 | 55% | ... | No |
+
+. . .
+
+Después aplica esos patrones a **estudiantes nuevos**, donde la etiqueta aún no se conoce.
+
+> Lo que evaluamos es precisamente eso: qué tan bien predice el modelo ante casos que nunca vio.
+
+## En política pública, los datos tienen orden cronológico
+
+![](imgs/pass_future.png)
+
+- No podemos entrenar con datos del **futuro** y validar con datos del **pasado**: sería trampa
+- La validación temporal respeta ese orden: **entrenamos con el pasado y validamos con el futuro**
+
+## Particiones temporales
+
+![](imgs/temporal_holdouts.png)
+
+::: {.notes}
+Una validación aleatoria mezcla pasado y futuro, y el modelo puede "ver" en entrenamiento lo que después valida. La partición temporal reproduce la situación real: decidir hoy con lo que sabemos hoy.
+:::
+
+## Ejemplo: estudiantes ordenados en el tiempo
+
+| id | edad_ing | promedio_ing | créditos_1er | fecha_ing | graduó_5_años | conjunto |
+|----|----------|--------------|--------------|-----------|---------------|----------|
+| 7  | 19 | 9.0 | 42 | 2015-08-30 | 1 | entrena |
+| 6  | 22 | 7.5 | 28 | 2016-07-22 | 0 | entrena |
+| 3  | 20 | 9.2 | 45 | 2016-08-10 | 1 | entrena |
+| 2  | 19 | 7.8 | 30 | 2017-08-20 | 0 | entrena |
+| 5  | 18 | 8.1 | 35 | 2017-09-05 | 1 | entrena |
+| 4  | 21 | 6.9 | 25 | 2018-01-12 | 0 | valida |
+| 1  | 18 | 8.5 | 40 | 2018-08-15 | 1 | valida |
+
+::: {.notes}
+Los estudiantes más antiguos entran a entrenamiento y los más recientes a validación. Así el modelo nunca aprende de quien llega después.
+:::
+
+## Zona de espera de la etiqueta
+
+Existen segmentos temporales que solo se dejan pasar para que **suceda la etiqueta**.
+
+![](imgs/training_label_time_split.png)
+
+> Si queremos saber si un estudiante se gradúa en 5 años, hay que esperar 5 años antes de incluirlo como dato de entrenamiento.
+
+## Temporalidades
+
+![](imgs/Timeline_f2.jpg)
+
+::: {.notes}
+Cada entidad tiene varios tiempos: cuándo entra, cuándo se toma la decisión, cuándo se observa la etiqueta y cuándo se actualiza el modelo. Hay que alinearlos antes de entrenar.
+:::
+
+## Evaluaciones a través del tiempo
+
+![](imgs/best-model-service.png)
+
+::: {.notes}
+Figura del preprint sobre un caso de servicio de contenedores en una terminal portuaria. Ilustra que el mejor modelo puede cambiar con el tiempo: una evaluación en un solo momento no basta.
+:::
+
+## *Model groups*
+
+![Si mantenemos constantes el algoritmo y los hiperparámetros, y variamos los datos de entrenamiento en el tiempo, tenemos un *model group*.](imgs/Lecture10-ModelSelection23.png){width="800px"}
+
+## Tres preguntas clave antes de entrenar
+
+1. **¿Desde cuándo hasta cuándo?** ¿Qué rango de datos históricos usar?
+2. **¿Cada cuándo se toma la decisión?** Define con qué frecuencia se actualiza el modelo
+3. **¿Cuánto tarda en observarse la etiqueta?** No podemos medir si alguien se graduó si no han pasado 5 años
+
+## Hold-outs basados en la estructura de los datos
+
+![Tomado de @robertsCrossvalidationStrategiesData2017a](imgs/Lecture5-ModelSelection1.png)
+
+## Selección del modelo
+
+- Corremos muchos modelos con distintos **algoritmos** e **hiperparámetros**
+- Los evaluamos con una **métrica** sobre los datos de validación temporal
+- Seleccionamos el que mejor **generaliza**, no el que mejor se ve en entrenamiento
+- Lo comparamos siempre contra la **línea base**: si no la supera, no sirve
+
+```
+para cada partición temporal (entrena pasado, valida futuro)
+
+    para cada subconjunto de predictores
+
+        para cada clasificador (logit, árbol, RF, GB, ...)
+
+            para cada combinación de hiperparámetros
+                - fit
+                - predict_proba
+                - evaluate (con umbral o con k)
+```
+
+# Métricas para política pública {background-color="#fdede8"}
+
+## Retomando: ¿cómo elegir el mejor modelo?
+
+No existe un algoritmo universalmente superior. La estrategia es **entrenar varios y comparar**:
+
+- Evaluarlos sobre datos de validación temporal
+- Compararlos contra la **línea base**
+- Quedarse con el que mejor generaliza, supera lo que hoy se hace y es costeable
+
+## Del score a la decisión: el umbral
+
+- Un modelo no predice directamente sí o no: regresa un **score** entre 0 y 1
+- Necesitamos un **umbral** para convertir el score en decisión:
+    - Score **≥** umbral → predicción **1** (positivo)
+    - Score **<** umbral → predicción **0** (negativo)
+
+> ¿Qué umbral usamos? El más común es **0.5**, pero rara vez es el mejor.
+
+| id | score | etiqueta real | predicción (umbral 0.5) |
+|---:|------:|:-------------:|:-----------------------:|
+| 168 | 0.995 | 1 | **1** ✓ |
+| 170 | 0.782 | 0 | **1** ✗ |
+| 117 | 0.336 | 1 | 0 ✗ |
+| 104 | 0.334 | 0 | 0 ✓ |
+| 184 | 0.223 | 1 | 0 ✗ |
+| 148 | 0.017 | 0 | 0 ✓ |
+
+## Clasificando cada caso
+
+Cada predicción cae en una de cuatro categorías:
+
+- **VP (TP)**: predijo 1, era 1 → acierto
+- **VN (TN)**: predijo 0, era 0 → acierto
+- **FP**: predijo 1, era 0 → error de falso positivo
+- **FN**: predijo 0, era 1 → error de falso negativo
+
+> Con umbral 0.5 en la tabla anterior: ¿cuántos VP, FP, FN y VN identificas?
+
+## Matriz de confusión
+
+Los 12 casos del ejemplo se resumen en una tabla:
+
+|  | **Pred 1** | **Pred 0** |
+|:--|:--:|:--:|
+| **Real 1** | TP = 3 | FN = 2 |
+| **Real 0** | FP = 2 | TN = 5 |
+
+- Aciertos en la diagonal: TP + TN = **8**
+- Errores fuera de la diagonal: FP + FN = **4**
+
+![](imgs/matriz_confusion.png){width="600px"}
+
+## Distribución de scores
+
+- En la práctica tenemos miles de casos, no 12
+- Un modelo ideal tendría dos picos separados: negativos a la izquierda, positivos a la derecha
+- El **traslape** entre clases es donde viven los errores
+
+> ¿El modelo separa bien las clases?
+
+![](imgs/plot1_base.png){width="700px"}
+
+## Moviendo el umbral
+
+| Umbral | Qué pasa | Cuándo conviene |
+|:--:|---|---|
+| **0.3** | Capturamos más positivos reales: pocos FN, muchos FP. Más *sensible*, menos *eficiente* | Cuando perder un caso real cuesta más que una alarma falsa: por ejemplo, riesgo de abandono escolar |
+| **0.5** | Punto de partida por defecto, rara vez el más conveniente | Solo como referencia inicial |
+| **0.7** | Casi no hay FP, pero se dejan fuera muchos positivos reales. Más *eficiente*, poco *sensible* | Cuando actuar sobre un falso positivo es costoso: intervenciones punitivas o caras |
+
+::: {.notes}
+El umbral no es una decisión técnica. Es una decisión de política pública con consecuencias sobre quién recibe la intervención y quién queda fuera.
+:::
+
+## Accuracy: la métrica más intuitiva... y engañosa
+
+$$\text{Accuracy} = \frac{VP+VN}{VP+VN+FP+FN}=\frac{aciertos}{total}$$
+
+| Escenario 1: techos (N = 30) | Pred = 1 | Pred = 0 |
+|---|:-:|:-:|
+| **Real = 1** | TP = 10 | FN = 3 |
+| **Real = 0** | FP = 5 | TN = 12 |
+
+Accuracy = (10 + 12) / 30 = **0.73**
+
+---
+
+| Escenario 2: el modelo casi todo predice 0 (N = 30) | Pred = 1 | Pred = 0 |
+|---|:-:|:-:|
+| **Real = 1** | 1 | 2 |
+| **Real = 0** | 5 | 22 |
+
+Accuracy = (1 + 22) / 30 = **0.76**: parece mejor, pero solo detecta **1 de 3** casas dañadas.
+
+> La accuracy no distingue entre tipos de error. Cuando las clases están desbalanceadas o los errores tienen costos distintos, necesitamos **eficiencia** y **cobertura**.
+
+## Eficiencia (*precision*)
+
+De las entidades que el modelo predijo como positivas, ¿en cuántas acertó?
+
+$$\text{Eficiencia} = \frac{TP}{TP+FP}$$
+
+- Escenario 1: $\frac{10}{10+5} = 0.66$
+- Escenario 2: $\frac{1}{1+5} = 0.16$
+
+![](imgs/fdr.png){width="450px"}
+
+## Cobertura (*recall*)
+
+De las entidades que realmente eran positivas, ¿cuántas detectó el modelo?
+
+$$\text{Cobertura} = \frac{TP}{TP+FN}$$
+
+- Escenario 1: $\frac{10}{10+3} = 0.76$
+- Escenario 2: $\frac{1}{1+2} = 0.33$
+
+![](imgs/fnr.png){width="450px"}
+
+## El trade-off entre eficiencia y cobertura
+
+- **Mayor eficiencia** → umbral más alto → menos FP, más FN
+- **Mayor cobertura** → umbral más bajo → más FP, menos FN
+
+::: {.notes}
+También existe la *specificity* (proporción de negativos identificados correctamente) y la $F1$, la media armónica de eficiencia y cobertura, útil cuando se quieren balancear ambas.
+:::
+
+## Curva ROC
+
+- Al variar el umbral se obtienen distintos valores de TPR (cobertura) y FPR (tasa de falsos positivos)
+    - Umbral alto (0.9): solo ejemplos con score muy alto son positivos
+    - Umbral bajo (0.1): se clasifican más ejemplos como positivos
+- La curva ROC muestra ese trade-off en todo el rango de umbrales
+
+![](imgs/roc.png){width="500px"}
+
+## Área bajo la curva (AUC)
+
+- Úsala solo si te interesa **todo** el espacio de umbrales posibles
+- AUC = 1 es un clasificador perfecto
+- AUC = 0.5 equivale a clasificar al azar
+
+![](imgs/roc2.png){width="500px"}
+
+## Resumen de métricas
+
+![Tomado de: Wikipedia, *Sensitivity and specificity*](imgs/Lecture6-EvaluationMetrics2.png)
+
+::: {.notes}
+Recuerda que un modelo es un algoritmo, un conjunto de predictores calculados en un momento del tiempo (la fecha de corte) y una selección particular de hiperparámetros.
+:::
+
+# Métricas con $k$: cuando los recursos determinan el umbral {background-color="#fdede8"}
+
+## El umbral lo determina el problema, no el modelo
+
+En la práctica el umbral no se fija en 0.5. Se fija según **cuántas entidades podemos atender**:
+
+- ¿Cuántos inspectores tenemos?
+- ¿Cuántos estudiantes puede atender el equipo de tutorías?
+- ¿Cuántas solicitudes puede procesar el área de atención?
+
+> El "umbral" se convierte en una **$k$**: el número de entidades que podemos atender con los recursos disponibles.
+
+## ¿Qué significa la $k$?
+
+- $k$ = número de entidades que puedes atender
+- Ordenas las entidades por score, de mayor a menor
+- Tomas las **primeras $k$** como positivas, sin importar el valor exacto del score
+
+> Lo que importa ya no es el número absoluto del score, sino el **orden**: quién está más arriba en la lista.
+
+## Las dos preguntas que nos importan
+
+**¿Qué tan bien usamos los recursos?**
+
+De las $k$ entidades que seleccionamos, ¿en cuántas encontramos realmente el problema?
+
+$$\text{eficiencia@k} = \frac{TP \in k}{k}$$
+
+**¿Qué tan bien cubrimos el problema?**
+
+De todas las entidades que realmente están en riesgo, ¿cuántas logramos detectar con nuestros $k$ recursos?
+
+$$\text{cobertura@k} = \frac{TP \in k}{P}$$
+
+## ¿Por qué no actuar sobre toda la lista?
+
+**Restricción de recursos**
+
+Solo puedes atender a $k$ entidades: inspectores, tutores, camas, turnos. La $k$ la fija el mundo operativo.
+
+**Restricción por costo de error**
+
+Actuar sobre un falso positivo puede tener consecuencias legales, económicas o reputacionales. La $k$ reduce el costo de equivocarse.
+
+> En ambos casos, **el modelo rankea y tú decides hasta dónde cortas la lista**.
+
+## Escenario: techos con 5 inspectores
+
+- Son $n = 10$ casas evaluadas
+- Tenemos $k = 5$ inspectores
+- Ordenamos por score y asignamos las primeras 5
+
+| entidad | score | k | ¿Riesgo real? |
+|---|---|---|---|
+| 35 | 0.70 | **Sí** | No |
+| 98 | 0.68 | **Sí** | **Sí** ✅ |
+| 5 | 0.55 | **Sí** | No |
+| 47 | 0.52 | **Sí** | **Sí** ✅ |
+| 3 | 0.20 | **Sí** | No |
+| 1 | 0.19 | No | No |
+| 2 | 0.18 | No | No |
+| 15 | 0.17 | No | Sí ❌ |
+| 24 | 0.15 | No | Sí ❌ |
+| 190 | 0.00 | No | No |
+
+## Eficiencia@k y cobertura@k
+
+- **Eficiencia@5** = 2 / 5 = **0.40**: de las 5 casas inspeccionadas, 2 tenían riesgo real
+- **Cobertura@5** = 2 / 4 = **0.50**: hay 4 casas en riesgo real y encontramos 2
+
+::: {.notes}
+Pregunta para la clase: con 5 inspectores, ¿preferimos subir la eficiencia (inspeccionar solo casos muy seguros) o la cobertura (llegar a más casas en riesgo)? La respuesta depende del costo de cada error.
+:::
+
+## Escenario: becas con presupuesto para 4
+
+| id | score | umbral = 0.6 | k = 4 | etiqueta real |
+|---|:-:|:-:|:-:|:-:|
+| 68 | 0.99 | 1 | 1 | 1 |
+| 32 | 0.96 | 1 | 1 | 1 |
+| 70 | 0.78 | 1 | 1 | 0 |
+| 28 | 0.75 | 1 | 1 | 1 |
+| 59 | 0.72 | 1 | 0 | 1 |
+| 17 | 0.70 | 1 | 0 | 0 |
+| 04 | 0.66 | 1 | 0 | 0 |
+| 47 | 0.60 | 1 | 0 | 0 |
+| 84 | 0.22 | 0 | 0 | 1 |
+| 28 | 0.20 | 0 | 0 | 0 |
+| 21 | 0.12 | 0 | 0 | 0 |
+| 48 | 0.01 | 0 | 0 | 1 |
+
+- Con **umbral 0.6** (8 becarios): eficiencia = 4/8 (50%), cobertura = 4/6 (66%)
+- Con **k = 4** (presupuesto): eficiencia = 3/4 (75%), cobertura = 3/6 (50%)
+
+::: {.notes}
+Con el umbral, el número de beneficiarios depende del score y no está controlado. Con k, el presupuesto está fijo y el orden decide quién recibe la beca. Es la misma lista de scores; cambia el mecanismo de decisión.
+:::
+
+## El trade-off con $k$
+
+A medida que aumentamos $k$:
+
+- La **cobertura sube**: cubrimos más positivos reales
+- La **eficiencia baja**: diluimos los recursos entre más entidades
+
+| $k$ | Eficiencia@k | Cobertura@k |
+|----:|:------------:|:-----------:|
+| 1  | 100% | 17% |
+| 4  | 75%  | 50% |
+| 6  | 67%  | 67% |
+| 12 (todos) | 50% | 100% |
+
+> La $k$ correcta depende de cuántos recursos hay y de qué error es más costoso en el problema.
+
+::: {.notes}
+Estos valores son para un ejemplo de 12 entidades. En la práctica la curva se construye con todos los datos de validación.
+:::
+
+## Curva eficiencia–cobertura: el menú de políticas
+
+![Tomado de la investigación sobre servicio de contenedores](imgs/servicio_rayid.png){width="600px"}
+
+- **Regla que enfatiza la eficiencia:** $k$ pequeña o umbral alto. Casi siempre acierta, pero omite la mayoría de los casos reales
+- **Regla que enfatiza la cobertura:** $k$ grande o umbral bajo. Detecta casi todos los positivos, a costo de baja eficiencia
+- La curva es el **menú de políticas** disponibles para tu problema
+
+## Selección del modelo con eficiencia y cobertura
+
+- ¿Un *model group* estable? → mayor promedio en el tiempo
+- ¿Comportamiento sin sorpresas? → menor varianza
+- ¿El mejor *model group* reciente? → mejor valor en el último punto de validación
+
+Recomendaciones:
+
+- Eficiencia y cobertura son las métricas importantes
+- Hay restricciones además de la cantidad de recursos: distancia, tiempo, legales, *expertise*
+- La eficiencia es más fácil de medir, pero queremos **optimizar cobertura**
+- Revisa las métricas por tema o por región
+
+# Métricas de equidad {background-color="#fdede8"}
+
+> Un modelo puede ser correcto en promedio y fallar sistemáticamente en un grupo.
+
+## El desempeño global no basta
+
+- La accuracy o la eficiencia globales pueden esconder errores concentrados en un grupo
+- Las decisiones de política pública recaen sobre personas concretas: el costo de un error no se reparte por igual
+- Hay que medir el desempeño **por grupo** y no solo en el agregado
+
+![Fuentes de sesgo en el pipeline de aprendizaje automático](imgs/bias-pipeline.png){width="800px"}
+
+::: {.notes}
+El sesgo puede entrar en cada etapa: en la definición del problema, en la elección de la etiqueta, en los datos, en el modelo y en la implementación. Las métricas de equidad son una forma de auditar la última parte: qué pasa con los resultados reales de cada grupo.
+:::
+
+## Conceptos base para medir equidad
+
+![Conceptos base para métricas de equidad. Tomado de Aequitas, *Bias and Fairness Audit*](imgs/preliminary_concepts.jpg){width="800px"}
+
+## Métricas de equidad por grupo
+
+- **Tasa de falsos positivos (FPR):** de quienes realmente son negativos, la fracción que el modelo clasifica como positiva
+- **Tasa de falsos negativos (FNR):** de quienes realmente son positivos, la fracción que el modelo clasifica como negativa
+- **Tasa de falsos descubrimientos (FDR):** de quienes el modelo predice positivos, la fracción cuya etiqueta real es negativa
+- **Tasa de omisiones falsas (FOR):** de quienes el modelo predice negativos, la fracción cuya etiqueta real es positiva
+- **Prevalencia real:** fracción de un grupo con resultado positivo
+- **Prevalencia predicha:** fracción de un grupo predicha como positiva
+
+::: {.notes}
+Estas métricas se calculan por grupo protegido (por ejemplo, por sexo, edad, alcaldía o nivel socioeconómico) y se comparan entre grupos.
+:::
+
+## ¿Qué comparan las métricas de equidad?
+
+![Métricas de equidad. Tomado de Aequitas, *Bias and Fairness Audit*](imgs/metrics.jpg){width="800px"}
+
+- **La diferencia está en el denominador:** ¿condicionamos en la predicción del modelo o en la realidad observada?
+- Todas son válidas, pero **no se pueden satisfacer todas al mismo tiempo** cuando los grupos tienen prevalencias distintas
+
+## ¿Qué pregunta responde cada métrica?
+
+| Métrica | Pregunta que responde |
+|---|---|
+| **Statistical parity** | ¿Los grupos reciben decisiones positivas con la misma frecuencia? |
+| **FDR** | De quienes fueron clasificados como positivos, ¿qué proporción está mal clasificada? |
+| **FOR** | De quienes fueron clasificados como negativos, ¿qué proporción está mal clasificada? |
+| **FPR** | De quienes realmente son negativos, ¿qué proporción fue marcada como positiva? |
+| **FNR** | De quienes realmente son positivos, ¿qué proporción fue marcada como negativa? |
+
+## Caso COMPAS: el contexto
+
+COMPAS es un sistema de puntuación de riesgo de reincidencia usado en tribunales de Estados Unidos para apoyar decisiones de fianza y libertad condicional.
+
+- En 2016, ProPublica concluyó que COMPAS **estaba sesgado contra personas negras**
+- Northpointe, la empresa creadora, respondió que el modelo **era justo**
+
+> ¿Cómo pueden llegar a conclusiones opuestas con los mismos datos?
+
+## Caso COMPAS: los datos de ProPublica
+
+| Métrica | Caucásico | Afroamericano |
+|---|:-:|:-:|
+| Tasa de falsos positivos | 23% | 45% |
+| Tasa de falsos negativos | 48% | 28% |
+
+- El algoritmo tenía el doble de probabilidad de **predecir incorrectamente alto riesgo** en personas negras (FPR)
+- Y casi el doble de probabilidad de **predecir incorrectamente bajo riesgo** en personas blancas (FNR)
+
+## Caso COMPAS: la respuesta de Northpointe
+
+| Métrica | Caucásico | Afroamericano |
+|---|:-:|:-:|
+| Tasa de falsos positivos | 23% | 45% |
+| Tasa de falsos negativos | 48% | 28% |
+| Tasa de falsos descubrimientos (FDR) | 41% | 37% |
+
+Northpointe argumentó que el modelo estaba bien balanceado en **precisión entre grupos**: si te clasifican como alto riesgo, la probabilidad de equivocarse no depende de tu raza.
+
+::: {.notes}
+Según Foster et al. (2021), ProPublica se centró en FPR y FNR, mientras que Northpointe argumentó que FDR era el enfoque relevante: si el modelo te etiqueta como de alto riesgo, ¿la probabilidad de estar equivocado depende de tu raza? Con esa definición, COMPAS sería justo: 37% de los acusados negros etiquetados como alto riesgo no reincidieron, frente a 41% de los blancos.
+:::
+
+## ¿Quién tiene razón?
+
+- ¿El algoritmo COMPAS es sesgado?
+- ¿No puede el algoritmo cumplir ambas medidas de equidad al mismo tiempo?
+
+> La respuesta es **no**: cuando los grupos tienen tasas base distintas, es matemáticamente imposible satisfacer ambas condiciones.
+
+::: {.notes}
+COMPAS no es un modelo de machine learning moderno: es un instrumento propietario que combina un cuestionario con un modelo estadístico, y sus detalles no son públicos.
+:::
+
+## La incompatibilidad es matemática, no técnica
+
+![Incompatibilidad entre métricas de equidad](imgs/Lecture19-FairnessOverview8.png)
+
+Chouldechova (2017) y Kleinberg, Mullainathan y Raghavan (2017) demostraron de forma independiente que, si dos grupos tienen **tasas base distintas**, ningún clasificador puede cumplir a la vez calibración e igualdad de tasas de error. Las excepciones son la predicción perfecta o tasas base iguales.
+
+## Entonces... ¿qué significa esto?
+
+- No podemos tenerlo todo
+- Pero **no significa** que la equidad sea inalcanzable ni que no valga la pena intentarla
+- Significa que debemos **elegir explícitamente** qué métrica importa más en nuestro contexto, y **justificar esa elección**
+
+> El debate no es técnico: es un debate sobre valores y sobre quién asume el costo de los errores.
+
+## ¿Cómo elegir la métrica de equidad?
+
+La elección depende del **contexto de intervención**:
+
+- **Intervención punitiva** (sancionar, encarcelar): los falsos positivos son muy costosos → priorizar **FPR**
+- **Intervención asistencial** (becas, subsidios, atención médica): los falsos negativos son muy costosos → priorizar **FNR / FOR**
+- **Recursos limitados** (solo puedes intervenir en una pequeña fracción): la precisión importa más → **FDR**
+
+::: {.notes}
+Conecta con el ejemplo de becas: como es una intervención asistencial, dejar fuera a alguien que lo necesita (falso negativo) es el error más costoso. Con presupuesto para 4 becas, además, el FDR importa: cada beca mal asignada cuenta.
+:::
+
+## Elección de métricas: paso a paso
+
+1. **Proporcionar todas las métricas** disponibles en la auditoría de equidad
+2. **Evaluar el contexto**: ¿es punitiva o asistencial? ¿Hay recursos limitados?
+3. **Seleccionar la métrica prioritaria** según el daño que queremos minimizar
+4. **Observar disparidades** en esa métrica entre grupos protegidos
+5. **Documentar y justificar** la elección ante las partes interesadas
+
+::: {.notes}
+Herramienta de código abierto para este paso: Aequitas (Center for Data Science and Public Policy, Universidad de Chicago). Permite auditar modelos de clasificación binaria en múltiples grupos y métricas, y genera reportes para equipos técnicos y de política pública.
+:::
+
+## El árbol de equidad
+
+![*Árbol de Equidad* (resumido). Fuente: datasciencepublicpolicy.org (Aequitas)](imgs/Lecture21-Wrapup4.png){width="800px"}
+
+## Equidad como ciclo continuo
+
+- El trabajo con equidad no termina al construir el modelo
+- Se revisa en la formulación, en la validación, en la selección del modelo y después del despliegue
+- Las métricas de equidad se reportan junto con las de desempeño, no después
+
+::: {.notes}
+Pregunta para discutir: si un sistema se despliega y sus errores se concentran en un grupo, ¿quién detecta el problema y con qué frecuencia se revisa?
+:::
+
+# Cierre {background-color="#fdede8"}
+
+## Preguntas para discutir
+
+1. Si un modelo predice mejor, pero sus errores caen más en un grupo, ¿qué prioriza tu institución?
+2. ¿Qué datos administrativos podrían identificar personas aunque no tengan nombre?
+3. Si un algoritmo recomienda y un funcionario decide, ¿quién es responsable del resultado?
+4. ¿Debe toda persona poder pedir que una decisión automatizada sea revisada por un humano?
+5. Si quieres usar un modelo para decidir a quién dar una beca, ¿qué evaluarías antes de aprobarlo?
+
+::: {.notes}
+Tiempo sugerido: 15 minutos. Pedir que respondan primero por escrito en silencio y luego en parejas.
+:::
+
+## Recapitulando
+
+- **Formular** el problema antes de modelar: meta, acción, datos, análisis y ética
+- La **meta no es el modelo**; el modelo es un medio para decidir mejor sobre *a quién*, *cuándo* o *dónde* actuar
+- La **validación temporal** evalúa lo que importa: predecir hacia el futuro con datos del pasado
+- Las **métricas** dependen del uso: umbral para decisiones individuales, $k$ cuando los recursos son fijos
+- La **accuracy** global puede ocultar errores; hay que medir **por grupo**
+- Las métricas de equidad son **incompatibles entre sí**: elegir una es una decisión de valores que debe justificarse
+
+## Recursos útiles
+
+- [Guía de alcance de proyectos de ciencia de datos para el bien público](https://datasciencepublicpolicy.org/our-work/tools-guides/data-science-project-scoping-guide/)
+- [Aequitas: herramienta de auditoría de sesgo y equidad](http://aequitas.dsapp.uchicago.edu/)
+- [Tutorial práctico sobre equidad y sesgo (Jupyter notebooks)](https://dssg.github.io/fairness_tutorial/)
+
+## Créditos
+
+![](imgs/Lecture20-FieldValidation0.png){width="400px"}
+
+Parte de este material está basado en el curso *Machine Learning in Practice* de Rayid Ghani y Kit Rodolfa.
+
+## Referencias {.unnumbered}
+
+::: {#refs}
+:::
