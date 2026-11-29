@@ -1,24 +1,28 @@
 project:
   type: website
-  output-dir: _site
-  render:
-    - index.qmd
-    - docs/reporte.qmd
+
+
 
 website:
-  title: "Nombre del proyecto"
   navbar:
-    left:
-      - href: index.qmd
-        text: Inicio
-      - href: docs/reporte.qmd
-        text: Reporte
+    background: "#f5ddce"
+    title: "Inicio"          # ← click aquí regresa al inicio
+    href: "index.html"      # ← esto lo hace link
+  sidebar:
+    style: "docked"        # o "floating"
+    background: "#fdf4f0"  # color opcional
+    contents:
+      - section: "**Documentos**"
+        contents:
+          - text: "Análisis exploratorio"
+            href: docs/reporte.html
 
 format:
-  html:
-    theme: cosmo
-    toc: true
+  revealjs:
+    theme: white
+    highlight-style: ayu
+    code-block-border-left: "#ecbb9a"
+    code-overflow: wrap
+    footer: "[← Regresar al inicio](../index.html)"  # ← esto
 
 lang: es-MX
-execute:
-  enabled: false

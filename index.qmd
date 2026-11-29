@@ -1,16 +1,45 @@
 ---
-title: "Emergencias CDMX"
-subtitle: "Exploración de incidentes de emergencia"
-lang: es
+title: "Machine Learning para Política Pública"
+subtitle: "Materiales de taller"
+
 format:
   html:
-    embed-resources: true
+    other-links:
+      - text: Repo del curso
+        href: https://github.com/LDataLab/intro-ds-eco
+        icon: github
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: Escuela de Gobierno y Transformación Pública
+
+bibliography: references.bib
 ---
+
+# 
 
 Este sitio presenta una exploración de los incidentes de emergencia registrados en la Ciudad de México entre diciembre de 2021 y febrero de 2024.
 
 El análisis cubre tipos de incidente, tendencia temporal, canales de entrada, alcaldías, ubicación y duración de las emergencias.
 
-[Ver el reporte completo](docs/reporte.html)
+::: {.callout-tip collapse="false"}
+## Presentación
 
-Testin
+[Presentación](docs/presentacion.html)
+:::
+
+
+::: {.callout-tip collapse="false"}
+## Análisis exploratorio
+
+[- Reporte ](docs/reporte.html)
+:::
+
+::: {.callout-tip collapse="false"}
+## Aprendizaje de máquina
+
+[- Reporte ](docs/reporte.html)
+:::
+
