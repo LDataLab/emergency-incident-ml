@@ -8,5 +8,6 @@ mkdir -p data/db
 
 duckdb -bail "$DB" -f sql/t01_raw.sql
 duckdb -bail "$DB" -f sql/t02_clean.sql
+duckdb -bail "$DB" -f sql/t03_modelado.sql
 
 echo "Base de datos construida correctamente"
