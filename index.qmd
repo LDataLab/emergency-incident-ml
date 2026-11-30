@@ -407,10 +407,9 @@ $$\text{Cobertura@k}=\frac{TP_k}{P}$$
 P es el total de positivos del periodo. Supone al menos k reportes y P>0; si no, ajustar denominadores y reportar la situación.
 :::
 
-## Escenario: techos con capacidad de 5 inspecciones
+## Escenario: techos con daño estructural
 
-- Son $n = 10$ casas evaluadas
-- Tenemos capacidad para $k = 5$ inspecciones
+- Son $n = 10$ casas evaluadas, tenemos capacidad para $k = 5$ inspecciones
 - Ordenamos por score y asignamos las primeras 5
 
 | Entidad | Score | ¿Seleccionada (top-5)? | ¿Riesgo real? |
