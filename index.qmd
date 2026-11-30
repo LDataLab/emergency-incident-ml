@@ -321,6 +321,7 @@ Un reporte puede entrar hoy, pero conocerse su clasificación hasta el cierre.
 
 Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiqueta ya se conocía.
 
+
 # Métricas para tomar decisiones {background-color="#fdede8"}
 
 ## Score, umbral y clasificación
@@ -465,6 +466,13 @@ Accuracy y AUC pueden complementar el análisis, pero no responden por sí solas
 ::: {.notes}
 5 min. Las diferencias territoriales son una señal de auditoría, no una medición suficiente de equidad demográfica. Antes del despliegue se requiere validar la intervención y monitorear consecuencias, además de evaluar el modelo.
 :::
+
+## Evaluaciones a lo largo del tiempo 
+
+
+
+![](https://arxiv.org/html/2604.06251v1/figs/best-model-service.png)
+
 
 # Implementación práctica {background-color="#fdede8"}
 
