@@ -22,7 +22,92 @@ bibliography: references.bib
 ---
 
 
-## ¿Qué hace útil a un proyecto de ML?
+### Un poco de contexto...
+
+
+
+:::: {.columns}
+::: {.column style="width:45%; font-size: 0.8em;"}
+
+
+- Antes estudiaba cómo las personas toman decisiones  
+  - elección intertemporal  
+  - regla de integación 
+  - mecanismos cognitivos del comportamiento  
+
+
+- Hoy sigo trabajando con decisiones...  
+  - pero ahora diseñando herramientas, basadas en datos, que ayudan a informarlas mejor 
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:50%; font-size: 0.8em;"}
+
+- Diseño soluciones basadas en datos para resolver un problema:
+
+    - organizar información  
+    - identificar patrones  
+    - automatizar tareas complejas  
+    - apoyar la toma de decisiones  
+
+- Trabajo con los datos disponibles de organizaciones e instituciones: 
+
+    - desordenados, incompletos, no estructurados
+
+- Gran parte del trabajo ocurre antes de la IA:
+
+    - definir el problema correcto
+    - limpiar datos  
+    - estructurar información  
+
+
+:::
+::::
+
+
+## ¿Qué es la **ciencia** de **datos**?
+
+Desarollo de *sistemas* que dan soporte a la toma de decisiones que se traducen en acciones.
+
+| **Ciencia** | **Datos** |
+|-------------|-----------|
+| Uso del método científico en el diseño e implementación de una solución | Para probar hipótesis |
+
+- El resultado final es un **producto de datos** implementado (*modelo vivo*)
+    - Dependencia de los datos disponibles
+    - Usualmente, responde a una sola pregunta
+    - Supone un sistema dinámico complejo
+    - Los modelos generados no se pueden utilizar en otros sistemas 
+    - Supone que modifica la realidad para la cuál fue diseñado
+
+
+## Producto de datos 
+
+### *No solamente es un modelo, es un sistema complejo*
+
+- Conjunto de procesos que atraviesan los datos y que se adaptan al sistema en el que está implementado
+
+![](docs/imgs/producto_datos.png)
+
+
+
+- *¿Cómo se usa la IA para dar soporte a la toma de decisiones?*
+
+---
+
+
+## Ciencia de datos (IA) para problemas públicos
+
+- **DSSG (Data Science for Social Good)** en CMU
+- [dssgfellowship.org](https://dssgfellowship.org/)
+    - Sistemas de priorización de recursos
+    - Sistemas de alerta temprana
+
+. . .
 
 - Comenzamos con el **problema**, no con los datos ni el algoritmo.
 - La predicción debe informar una decisión que la organización pueda ejecutar.
@@ -34,16 +119,50 @@ bibliography: references.bib
 5 min: introducción y contexto. Preguntar por un ejemplo de su institución donde no haya recursos para atender todos los casos.
 :::
 
-## Caso de estudio: techos en Baltimore
 
-Los edificios abandonados pueden generar daños estructurales en viviendas vecinas. La ciudad necesita identificar propiedades que requieren atención preventiva.
+---
 
-- **Meta:** reducir el número de viviendas con daño estructural.
-- **Acción:** inspeccionar propiedades para determinar si requieren estabilización, reparación o demolición.
-- **Datos:** imágenes aéreas, registros administrativos e historial de inspecciones.
-- **Análisis:** identificar propiedades con mayor riesgo.
+![](docs/imgs/pipelinesp.png)
 
-Escenario de referencia: priorizar 1,000 propiedades al año. No es una capacidad operativa verificada.
+## Daño estructural en techos
+
+### Ciudad de Baltimore
+
+:::: {.columns}
+::: {.column style="width:50%; font-size: 0.6em;"}
+- **Problema**
+    - Edificios abandonados generan daños estructurales en viviendas vecinas
+    - El deterioro puede extenderse a propiedades contiguas
+
+- **Meta**
+    - Reducir el número de casas con daño estructural 
+
+- **Acción**
+    - Realizar inspecciones e intervenciones preventivas para determinar demolición de emergencia, estabilización u otras reparaciones
+
+- **Datos**
+    - Imágenes aéreas
+    - Datos administrativos
+    - Historial de inspecciones
+
+- **Análisis**
+    - Identificar propiedades con mayor riesgo
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:45%; font-size: 0.6em;"}
+
+![@dssg_baltimore_roof_damage_2022](docs/imgs/roofs.png)
+
+
+
+
+:::
+::::
 
 ## Caso de estudio: emergencias de la CDMX
 
@@ -61,15 +180,13 @@ Usaremos un escenario didáctico de verificación con cámaras y capacidad de 10
 
 ## Scoping orientado a la acción
 
-El *scoping* es el proceso de definir el alcance de un proyecto junto con quienes conocen el problema, toman decisiones y reciben sus consecuencias. Es iterativo: los hallazgos pueden obligarnos a revisar metas, acciones o datos.
+### *Proceso de definir el alcance de un proyecto junto con quienes conocen el problema, toman decisiones y reciben sus consecuencias*
 
-![](docs/imgs/proceso_scoping_scopeaton.png){width="62%"}
-
-::: {.notes}
-12 min para este bloque. El scoping es iterativo: participan operadores, responsables de decisiones, equipo de datos y comunidad afectada. Se revisa al descubrir restricciones o limitaciones de datos.
-:::
+![](docs/imgs/proceso_scoping_scopeaton.png)
 
 ## 1. Metas: ¿qué queremos cambiar?
+
+Una meta debe de ser **concreta, específica y medible**
 
 | Meta | Definición | Ejemplo |
 |---|---|---|
@@ -77,7 +194,6 @@ El *scoping* es el proceso de definir el alcance de un proyecto junto con quiene
 | Efectividad | Alcanzar el resultado público deseado | Baltimore: reducir daños estructurales |
 | Equidad | Considerar cómo se distribuyen beneficios, cargas y errores | No excluir zonas vulnerables de la atención |
 
-Estas metas pueden entrar en tensión; la organización debe decidir qué priorizar.
 
 **La meta no es construir un clasificador de falsas alarmas.** El clasificador es un medio para lograr una de estas metas.
 
@@ -93,11 +209,6 @@ Son metas propuestas para discutir, no resultados observados. Para medirlas har�
 - Mantener los protocolos de atención de emergencias.
 - Incorporar la información de verificación a la decisión del operador.
 
-**Restricción del ejercicio:** 100 verificaciones por semana.
-
-::: {.notes}
-Un score alto no significa que debamos cancelar o retrasar una respuesta. Discutir disponibilidad de cámaras, tiempos de verificación, elegibilidad y capacidad real.
-:::
 
 ## 3. Datos, análisis y ética
 
@@ -121,22 +232,6 @@ Un score alto no significa que debamos cancelar o retrasar una respuesta. Discut
 
 La predicción de riesgo individual permite priorizar casos; un pronóstico agregado ayuda a planear capacidad. Ninguno demuestra por sí solo el efecto de intervenir.
 
-## Del score al impacto
-
-```{=html}
-<style>
-.flujo { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4em; font-size:.75em; }
-.flujo .caja { border:2px solid #ecbb9a; background:#fdf4f0; border-radius:8px; padding:.35em .75em; }
-.flujo .flecha { color:#c0715a; font-weight:bold; }
-.flujo .columna { display:flex; flex-direction:column; gap:.4em; }
-</style>
-<div class="flujo">
-<span class="caja">Reporte</span><span class="flecha">→</span><span class="caja">Score de riesgo</span><span class="flecha">→</span><span class="caja">Priorización</span><span class="flecha">→</span><span class="caja">Verificación</span><span class="flecha">→</span><span class="caja">Decisión operativa</span><span class="flecha">→</span><span class="caja">Resultados públicos</span>
-</div>
-```
-
-Cada eslabón requiere supuestos y evaluación. Un modelo preciso no demuestra que la intervención funcione.
-
 # Formulación analítica {background-color="#fdede8"}
 
 ## ¿Qué es la formulación analítica?
@@ -152,21 +247,6 @@ Una vez definida la decisión, el siguiente paso es traducirla en una tarea que 
 
 El mismo esquema sirve para definir el caso C5.
 
-## Convertir la decisión en un problema de ML
-
-| Elemento | Definición del ejercicio |
-|---|---|
-| Unidad | Reporte de emergencia |
-| Cohorte | Reportes recibidos en el periodo evaluado |
-| Momento de predicción | Al registrar el reporte |
-| Etiqueta | Cierre con código `F` |
-| Acción | Priorizar verificación complementaria |
-| Capacidad | 100 verificaciones por semana |
-
-::: {.notes}
-10 min para el bloque. El top-100 semanal retrospectivo es una simplificación: en producción los reportes llegan secuencialmente y no conocemos los scores del resto de la semana.
-:::
-
 ## Elementos de un problema supervisado
 
 - **Unidad de predicción:** entidad sobre la que se genera un score (propiedad o reporte).
@@ -175,18 +255,7 @@ El mismo esquema sirve para definir el caso C5.
 - **Predictores ($X$):** variables que describen a la entidad y están disponibles al decidir.
 - **Fecha de corte (*as_of_date*):** momento que delimita la información disponible para construir los predictores.
 
-En Baltimore, una inspección puede aportar la etiqueta; una propiedad no inspeccionada no debe considerarse automáticamente libre de daño.
 
-## ¿Qué sabe el modelo al recibir un reporte?
-
-| Disponible al reportar | No disponible al reportar |
-|---|---|
-| Canal de entrada | Código de cierre |
-| Tipo de incidente | Fecha de cierre |
-| Alcaldía de inicio | Duración final |
-| Hora y día de la semana | Etiqueta de falsa alarma |
-
-**Regla:** solo usar como predictores información disponible al momento de decidir.
 
 ## ¿Qué aprende un clasificador?
 
@@ -207,7 +276,10 @@ El score no demuestra causalidad ni garantiza que la llamada sea falsa.
 | Tasa base | ¿Qué tan frecuente es el evento? | Proporción de falsas alarmas |
 | Línea base | ¿Qué podemos lograr sin ML? | Selección aleatoria; regla «911 primero» |
 
-En Baltimore, una línea base posible sería inspeccionar primero edificios antiguos. La tasa base describe la frecuencia del evento; la línea base es una estrategia de comparación. La regla del canal 911 es una referencia experimental, no una política vigente confirmada.
+En Baltimore, una línea base posible sería inspeccionar primero edificios antiguos.
+
+- La tasa base describe la frecuencia del evento; 
+- La línea base es una estrategia de comparación. 
 
 ::: {.notes}
 Mostrar en nb02 cómo se construye la regla a partir del análisis exploratorio. Si ML no aporta valor operativo respecto a alternativas simples, no se justifica su complejidad solo por ser ML.
@@ -221,31 +293,26 @@ Un buen desempeño en datos conocidos no basta; la evaluación debe imitar el us
 
 - Entrenamiento: aprender patrones.
 - Validación: comparar modelos y ajustar hiperparámetros.
-- Holdout: evaluación final independiente.
 
 La partición debe representar cómo se usará el modelo.
 
-![](docs/imgs/temporal_holdouts.png){width="65%"}
+![](docs/imgs/temporal_holdouts.png){width="80%"}
 
-::: {.notes}
-13 min para este bloque. Explicar que la validación cruzada aleatoria es útil bajo determinados supuestos, pero no representa necesariamente el despliegue temporal.
-:::
 
 ## Validación cruzada y generalización
 
 **Generalizar** significa que el modelo conserva un desempeño útil en casos no vistos durante el entrenamiento.
 
-La **validación cruzada** divide los datos de desarrollo en varios bloques (*folds*); se entrena con unos y se evalúa con otro, repitiendo el proceso. Sirve para comparar configuraciones sin utilizar el holdout final.
 
-- Aleatoria estratificada: conserva aproximadamente la proporción de clases.
-- Temporal: entrena con datos del pasado y evalúa en periodos posteriores.
-- Por grupos: mantiene entidades relacionadas juntas cuando es necesario evitar dependencias entre particiones.
+![](docs/imgs/grid_search_cross_validation.png)
 
 La estrategia depende de cómo se utilizará el modelo.
 
 ## Tres formas de data leakage
 
-Una fuga de información ocurre cuando el modelo o el proceso de evaluación utiliza información que no estaría disponible en el uso previsto. Puede sobreestimar el desempeño.
+Una fuga de información ocurre cuando el modelo o el proceso de evaluación utiliza información que no estaría disponible en el uso previsto. 
+
+- Puede sobreestimar el desempeño.
 
 | Fuga | Ejemplo | Prevención |
 |---|---|---|
@@ -267,44 +334,15 @@ Un reporte puede entrar hoy, pero conocerse su clasificación hasta el cierre.
 
 Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiqueta ya se conocía.
 
-## Temporalidades y grupos de modelos
-
-| Temporalidad | Baltimore | C5 |
-|---|---|---|
-| Predicción | Anual | Por reporte |
-| Etiqueta disponible | Tras inspección o registro de daño | Al cierre |
-| Evaluación | Por cohorte anual (propuesta) | Semanal |
-| Reentrenamiento | Según disponibilidad de nuevas etiquetas | Mensual |
-
-Un *model group* mantiene fija la configuración (algoritmo, predictores e hiperparámetros) y entrena instancias en distintos cortes temporales. Permite evaluar estabilidad y no solo un resultado aislado.
-
-## Diseño de evaluación del caso C5
-
-| Periodo | Uso |
-|---|---|
-| 2022 | Ajuste de hiperparámetros |
-| 2023 | Comparar y seleccionar implementaciones |
-| Enero–febrero 2024 | Verificación final |
-
-- Reentrenamiento mensual con cierres anteriores al corte.
-- Evaluación por semana.
-- Comparar desempeño promedio y variación temporal.
-
-::: {.notes}
-El notebook nb04 usa semanas asignadas al mes en que comienzan. La selección se realiza por eficiencia promedio y, en caso de empate, menor desviación semanal.
-:::
-
 # Métricas para tomar decisiones {background-color="#fdede8"}
 
 ## Score, umbral y clasificación
 
-Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. Una probabilidad predicha requiere comprobar su calibración si se interpreta como riesgo absoluto.
+- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
-Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
+![](docs/imgs/plot1_base.png)
 
-![](docs/imgs/plot1_base.png){width="55%"}
-
-Al bajar el umbral se seleccionan más entidades: no disminuye la cobertura, pero pueden aumentar los falsos positivos.
 
 ## Del score a una acción
 
@@ -406,7 +444,6 @@ Ejemplo hipotético: 1,000 reportes, 200 falsas alarmas, 100 verificaciones.
 
 ## ¿Y si cambiamos la capacidad?
 
-- Aumentar $k$ no reduce la cobertura de un ranking fijo.
 - La eficiencia puede aumentar o disminuir; normalmente esperamos que disminuya al ampliar la selección.
 - El costo de verificación y el beneficio de detectar falsas alarmas importan.
 
@@ -421,13 +458,6 @@ La capacidad y los costos son decisiones operativas, no hiperparámetros del cla
 
 Accuracy y AUC pueden complementar el análisis, pero no responden por sí solas a la pregunta operativa.
 
-## Equidad: el desempeño global no basta
-
-La equidad exige examinar cómo se distribuyen los beneficios y los errores entre grupos. Por ejemplo, comparar cobertura por zona y tasa de falsos positivos por grupo, con denominadores y tamaños de muestra explícitos.
-
-![](docs/imgs/bias-pipeline.png){width="60%"}
-
-El sesgo puede originarse en el problema, la etiqueta, los datos, el modelo o la intervención.
 
 ## Equidad e impacto
 
@@ -444,32 +474,11 @@ El sesgo puede originarse en el problema, la etiqueta, los datos, el modelo o la
 
 ## Un sistema reproducible, no solo un modelo
 
-```{=html}
-<div class="flujo">
-<span class="caja">Descarga<br><small>t01_download_data.sh</small></span><span class="flecha">→</span><span class="caja">data/raw<br><small>CSV</small></span><span class="flecha">→</span><span class="caja">DuckDB<br><small>t02_build_db.sh: raw → clean → modelado</small></span><span class="flecha">→</span><span class="caja">src/emer_ml<br><small>acceso a datos</small></span><span class="flecha">→</span><div class="columna"><span class="caja">nb01–02 · perfilado y EDA</span><span class="caja">nb03–04 · modelado y evaluación</span></div><span class="flecha">→</span><span class="caja">Quarto<br><small>documentación</small></span>
-</div>
-```
-
 - `pipelines/` y `sql/`: descarga y transformación.
 - `src/emer_ml/`: código reutilizable; `myquery` para consultas.
 - `uv`, Docker y Quarto: entorno, ejecución y documentación.
 
-## Ruta práctica: cuatro notebooks
-
-| Notebook | Pregunta | Tiempo |
-|---|---|---:|
-| Arquitectura y entorno | ¿De dónde vienen los datos? | 8 min |
-| nb01 · perfilado de variables | ¿Son utilizables los datos? | 7 min |
-| nb02 · análisis gráfico | ¿Qué patrones encontramos? | 10 min |
-| nb03 · validación cruzada | ¿Cómo evitamos fugas? | 15 min |
-| nb04 · validación temporal | ¿Generaliza hacia el futuro? | 15 min |
-| Discusión | ¿Recomendaríamos usar el modelo? | 5 min |
-
-::: {.notes}
-Preparar la base y ejecutar los notebooks antes del taller. Mostrar una fuga de etiqueta, un pipeline correcto, la comparación temporal y las referencias. No ejecutar todas las búsquedas de hiperparámetros en vivo si tardan demasiado.
-:::
-
-## Cierre: cinco preguntas para cualquier proyecto
+    ## Cierre: cinco preguntas para cualquier proyecto
 
 1. ¿Qué problema queremos resolver y qué acción podemos tomar?
 2. ¿Qué información existe cuando debemos decidir?
