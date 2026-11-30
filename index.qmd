@@ -256,19 +256,6 @@ El mismo esquema sirve para definir el caso C5.
 - **Fecha de corte (*as_of_date*):** momento que delimita la información disponible para construir los predictores.
 
 
-
-## ¿Qué aprende un clasificador?
-
-El **aprendizaje supervisado** aprende patrones a partir de ejemplos históricos con resultados conocidos $(X,y)$. En clasificación binaria, la etiqueta toma dos valores (0 y 1). El modelo aprende una función que asigna un score a una entidad nueva.
-
-$$s_i = f(X_i)$$
-
-- $X_i$: características disponibles al registrar el reporte.
-- $y_i$: indicador de cierre como falsa alarma.
-- $s_i$: score que permite ordenar los reportes.
-
-El score no demuestra causalidad ni garantiza que la llamada sea falsa.
-
 ## Tasa base y línea base
 
 | | Pregunta | Caso C5 |
@@ -326,11 +313,11 @@ También debemos revisar dependencias entre registros del mismo incidente.
 
 Un reporte puede entrar hoy, pero conocerse su clasificación hasta el cierre.
 
-```{=html}
-<div class="flujo">
-<span class="caja">Creación del reporte</span><span class="flecha">→</span><span class="caja">Predicción</span><span class="flecha">→</span><span class="caja">Cierre del reporte</span><span class="flecha">→</span><span class="caja">Etiqueta disponible</span>
-</div>
-```
+
+- Creación del reporte
+- Predicción
+- Cierre del reporte
+- Etiqueta disponible
 
 Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiqueta ya se conocía.
 
@@ -348,21 +335,21 @@ Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiquet
 - Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
-![](docs/imgs/plot1_thresh05.png)
+![](docs/imgs/plot2_thresh05.png)
 
 ## Score, umbral y clasificación
 
 - Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
-![](docs/imgs/plot1_thresh03.png)
+![](docs/imgs/plot3_thresh03.png)
 
 ## Score, umbral y clasificación
 
 - Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
-![](docs/imgs/plot1_thresh07.png)
+![](docs/imgs/plot4_thresh07.png)
 
 
 ## Del score a una acción
@@ -383,12 +370,10 @@ En el ejercicio: $k=100$ verificaciones por semana.
 
 Resume la comparación entre una decisión de selección y la etiqueta observada.
 
-| | Falsa alarma real | No falsa alarma |
-|---|---|---|
-| Seleccionado | Verdadero positivo | Falso positivo |
-| No seleccionado | Falso negativo | Verdadero negativo |
+![](docs/imgs/matriz_confusion.png)
 
-Un falso positivo consume capacidad de verificación. Un falso negativo deja una falsa alarma fuera de la lista priorizada.
+- Un falso positivo consume capacidad de verificación. 
+- Un falso negativo deja una falsa alarma fuera de la lista priorizada.
 
 **No seleccionado** no significa que el reporte deje de recibir atención.
 
@@ -409,11 +394,11 @@ Las métricas deben reflejar el costo de los errores y el objetivo operativo.
 
 Cuando solo podemos atender $k$ entidades, ordenamos por score y seleccionamos las primeras $k$.
 
-**Eficiencia@k:** ¿qué proporción de nuestras verificaciones identifica una falsa alarma?
+**Eficiencia@k:** ¿qué proporción de las asignadas positivas acertaron?
 
 $$\text{Eficiencia@k}=\frac{TP_k}{k}$$
 
-**Cobertura@k:** ¿qué proporción de las falsas alarmas logramos seleccionar?
+**Cobertura@k:** ¿qué proporción de las que son realmente positivas acertamos?
 
 $$\text{Cobertura@k}=\frac{TP_k}{P}$$
 
@@ -444,24 +429,14 @@ P es el total de positivos del periodo. Supone al menos k reportes y P>0; si no,
 
 ## Eficiencia@k y cobertura@k
 
-- **Eficiencia@5** = 2 / 5 = **0.40**: de las 5 casas inspeccionadas, 2 tenían riesgo real
-- **Cobertura@5** = 2 / 4 = **0.50**: hay 4 casas en riesgo real y encontramos 2
+- **Eficiencia@5** = 2 / 5 = **0.40**
+    - de las 5 casas inspeccionadas, 2 tenían riesgo real
+- **Cobertura@5** = 2 / 4 = **0.50**
+    - hay 4 casas en riesgo real y encontramos 2
 
 ::: {.notes}
 Pregunta para la clase: con 5 inspecciones, ¿preferimos subir la eficiencia (inspeccionar solo casos muy seguros) o la cobertura (llegar a más casas en riesgo)? La respuesta depende del costo de cada error.
 :::
-
-## Ejercicio: ¿qué modelo elegirías?
-
-Ejemplo hipotético: 1,000 reportes, 200 falsas alarmas, 100 verificaciones.
-
-| Estrategia | Falsas alarmas seleccionadas | Eficiencia | Cobertura |
-|---|---:|---:|---:|
-| Azar (esperado) | 20 | 20% | 10% |
-| Regla simple | 35 | 35% | 17.5% |
-| ML | 40 | 40% | 20% |
-
-¿Cinco detecciones adicionales frente a la regla justifican la complejidad del modelo?
 
 ## ¿Y si cambiamos la capacidad?
 
@@ -493,13 +468,13 @@ Accuracy y AUC pueden complementar el análisis, pero no responden por sí solas
 
 # Implementación práctica {background-color="#fdede8"}
 
-## Un sistema reproducible, no solo un modelo
+---
 
-- `pipelines/` y `sql/`: descarga y transformación.
-- `src/emer_ml/`: código reutilizable; `myquery` para consultas.
-- `uv`, Docker y Quarto: entorno, ejecución y documentación.
+Un sistema reproducible, no solo un modelo
 
-    ## Cierre: cinco preguntas para cualquier proyecto
+![](docs/imgs/infra.svg){width="48%"}
+
+## Cierre: cinco preguntas para cualquier proyecto
 
 1. ¿Qué problema queremos resolver y qué acción podemos tomar?
 2. ¿Qué información existe cuando debemos decidir?
@@ -508,14 +483,6 @@ Accuracy y AUC pueden complementar el análisis, pero no responden por sí solas
 5. ¿Cómo sabemos que la intervención mejora los resultados públicos?
 
 # Material de consulta {background-color="#fdede8"}
-
-## ROC y AUC
-
-La curva ROC compara la cobertura (TPR) con la tasa de falsos positivos (FPR) al variar el umbral. AUC resume la capacidad de ordenamiento: 0.5 corresponde al desempeño de un ranking aleatorio y 1 a separación perfecta.
-
-![](docs/imgs/roc.png){width="48%"}
-
-AUC no mide directamente cuántos casos detectaremos con una capacidad fija. Para Baltimore y C5 es necesario evaluar también el desempeño@k.
 
 ## Métricas de equidad para consulta
 
