@@ -1,84 +1,155 @@
 # Emergency Incident ML
 
-## Objetivo del proyecto
+Proyecto de machine learning sobre los incidentes de emergencia reportados en la Ciudad de México entre diciembre de 2021 y febrero de 2024. El flujo descarga los datos, los carga en DuckDB, los limpia, prepara una tabla para modelado y los analiza en notebooks. Los resultados se presentan en una presentación de Quarto.
 
-Analizar los incidentes de emergencia reportados en la Ciudad de México y preparar los datos para modelos de machine learning. El análisis parte de una base DuckDB con dos capas:
-
-- `raw.emergencias`: datos crudos del CSV, todas las columnas como texto.
-- `clean.emergencias`: datos tipados y limpios (fechas, coordenadas y texto sin espacios sobrantes).
-
-## Estructura del proyecto
+## Contenido del repositorio
 
 ```
-├── pipelines/      Scripts shell para descargar datos y construir la base
-├── sql/            Transformaciones SQL: raw y clean
-├── data/
-│   ├── raw/        CSV descargado (emergencias.csv)
-│   └── db/         Base DuckDB (emergencias.duckdb)
-├── notebooks/      Análisis exploratorio (nb02_analisis_grafico.ipynb)
-├── src/            Código reutilizable
-└── docs/           Documentación adicional
+.
+├── pipelines/                 # Automatización de procesos
+│   ├── t01_download_data.sh   # Descarga de datos
+│   └── t02_build_db.sh        # Construcción de la base
+│
+├── sql/                       # Ingeniería de datos (DuckDB)
+│   ├── t01_raw.sql            # Carga de datos originales
+│   ├── t02_clean.sql          # Limpieza y transformación
+│   └── t03_modelado.sql       # Datos para modelado
+│
+├── data/                      # Datos generados (no versionados)
+│   ├── raw/                   # Archivos originales (CSV)
+│   └── db/                    # Base de datos DuckDB
+│
+├── src/                       # Código Python reutilizable
+│   └── emer_ml/
+│       └── db/                # Consultas y acceso a datos
+│
+├── notebooks/                 # Análisis y experimentación
+│   ├── nb01_perfilado_variables.ipynb
+│   ├── nb02_analisis_grafico.ipynb
+│   ├── nb03_aprendizaje_supervisado_cv.ipynb
+│   └── nb04_aprendizaje_supervisado_temporal.ipynb
+│
+├── docs/                      # Documentación del proyecto
+│   ├── imgs/                  # Recursos gráficos
+│   └── reporte.qmd            # Reporte exploratorio
+│
+├── index.qmd                  # Presentación del taller
+├── _quarto.yml                # Configuración del sitio web
+│
+├── Dockerfile                 # Entorno de ejecución (JupyterLab)
+├── docker-compose.yml         # Orquestación de servicios
+├── pyproject.toml             # Configuración y dependencias
+├── uv.lock                    # Versiones exactas de dependencias
+│
+└── .github/
+    └── workflows/
+        └── pages.yml          # Publicación en GitHub Pages
 ```
 
 ## Requisitos
 
-- [uv](https://docs.astral.sh/uv/) para manejar Python y dependencias (Python 3.14, definido en `.python-version`).
-- CLI de [DuckDB](https://duckdb.org/docs/installation/) disponible en el `PATH`. El script de construcción lo usa directamente.
-- `direnv` (opcional, recomendado) para cargar el ambiente al entrar al proyecto.
+- [uv](https://docs.astral.sh/uv/) para manejar Python y dependencias. El proyecto requiere Python 3.12 o superior; localmente `.python-version` fija 3.14.
+- CLI de [DuckDB](https://duckdb.org/docs/installation/) en el `PATH`. El script `t02_build_db.sh` la usa directamente.
+- [Quarto](https://quarto.org/docs/get-started/) para renderizar la presentación.
+- [direnv](https://direnv.net/) (opcional, recomendado) para cargar el ambiente al entrar a la carpeta.
+- [Docker](https://docs.docker.com/get-docker/) (opcional) si prefieres correr todo en un contenedor.
 
-## Configuración del ambiente
+## Implementación paso a paso
 
-1. Instala las dependencias:
+Ejecuta los pasos en este orden desde la raíz del proyecto.
 
-   ```
-   uv sync
-   ```
+### 1. Preparar el ambiente
 
-2. Define la variable `DB` en `.envrc` con la ruta de la base (por ejemplo `data/db/emergencias.duckdb`). El archivo también activa el ambiente virtual. Carga el ambiente con `direnv allow` o con `source .envrc`.
+Instala las dependencias. Esto crea `.venv/` a partir de `uv.lock`:
 
-## Cómo correr el proyecto
+```
+uv sync
+```
 
-Ejecuta los pasos en este orden desde la raíz del proyecto:
+Define la variable `DB` en `.envrc` con la ruta de la base, por ejemplo `export DB=data/db/emergencias.duckdb`. Ese archivo también activa el ambiente virtual. Cárgalo con `direnv allow` o con `source .envrc`.
 
-1. Descarga el CSV en `data/raw/emergencias.csv`:
+### 2. Descargar los datos
 
-   ```
-   bash pipelines/t01_download_data.sh
-   ```
+```
+bash pipelines/t01_download_data.sh
+```
 
-2. Construye la base DuckDB (crea los esquemas `raw` y `clean`):
+Guarda el CSV en `data/raw/emergencias.csv`.
 
-   ```
-   bash pipelines/t02_build_db.sh
-   ```
+### 3. Construir la base DuckDB
 
-3. Abre el análisis gráfico:
+```
+bash pipelines/t02_build_db.sh
+```
 
-   ```
-   uv run jupyter lab notebooks/nb02_analisis_grafico.ipynb
-   ```
+El script requiere `DB` definida y ejecuta tres archivos SQL en orden:
 
-## Funcionamiento de uv
+| Archivo | Esquema.tabla | Qué hace |
+|---|---|---|
+| `sql/t01_raw.sql` | `raw.emergencias` | Carga el CSV con todas las columnas como texto. |
+| `sql/t02_clean.sql` | `clean.emergencias` | Tipa las columnas (fechas, por ejemplo) y quita espacios sobrantes. |
+| `sql/t03_modelado.sql` | `modelado.emergencias` | Conserva solo los predictores disponibles al momento de reportar la emergencia. Excluye variables que se conocen al cierre para evitar *data leakage*. |
 
-Para agregar paquetes a uv:
+### 4. Analizar y modelar en notebooks
+
+Abre JupyterLab desde el ambiente del proyecto:
+
+```
+uv run jupyter lab
+```
+
+Los notebooks consultan la base mediante la variable `DB`, así que deben correrse después del paso 3. Son de trabajo local: no se renderizan ni se publican en el sitio. Recórrelos en este orden:
+
+1. `nb01_perfilado_variables.ipynb`: perfilado de variables.
+2. `nb02_analisis_grafico.ipynb`: análisis gráfico.
+3. `nb03_aprendizaje_supervisado_cv.ipynb`: validación cruzada y *data leakage*.
+4. `nb04_aprendizaje_supervisado_temporal.ipynb`: aprendizaje supervisado con validación temporal.
+
+### 5. Renderizar la presentación
+
+```
+quarto render
+```
+
+El resultado queda en `_site/`. El sitio contiene únicamente la presentación (`_site/index.html`). Para verla mientras editas, usa `quarto preview`.
+
+Al hacer push a `main`, el workflow `.github/workflows/pages.yml` renderiza el sitio y lo publica en GitHub Pages.
+
+## Alternativa: Docker
+
+El contenedor instala las dependencias con `uv sync --locked` e incluye DuckDB CLI y JupyterLab:
+
+```
+docker compose up --build
+```
+
+Luego abre `http://127.0.0.1:8888`. El directorio del proyecto se monta en `/app`, así que los datos y la base que generes en los pasos 2 y 3 también estarán disponibles dentro del contenedor.
+
+## Pipeline
+
+![](docs/imgs/infra.svg)
+
+## Dependencias con uv
+
+Agregar un paquete:
 
 ```
 uv add paquete
 ```
 
-Para agregar paquetes en grupos:
+Agregar un paquete a un grupo:
 
 ```
 uv add --group nombre_del_grupo paquete
 ```
 
-Para actualizar un grupo:
+Actualizar un grupo:
 
 ```
 uv sync --groups nombre_del_grupo
 ```
 
-Para actualizar todos los grupos:
+Actualizar todos los grupos:
 
 ```
 uv sync --all-groups

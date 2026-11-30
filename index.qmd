@@ -43,7 +43,7 @@ Los edificios abandonados pueden generar daños estructurales en viviendas vecin
 - **Datos:** imágenes aéreas, registros administrativos e historial de inspecciones.
 - **Análisis:** identificar propiedades con mayor riesgo.
 
-Escenario del material: priorizar 1,000 propiedades cada año. No es una capacidad operativa verificada.
+Escenario de referencia: priorizar 1,000 propiedades al año. No es una capacidad operativa verificada.
 
 ## Caso de estudio: emergencias de la CDMX
 
@@ -79,7 +79,7 @@ El *scoping* es el proceso de definir el alcance de un proyecto junto con quiene
 
 Estas metas pueden entrar en tensión; la organización debe decidir qué priorizar.
 
-La meta NO es construir un clasificador de falsas alarmas.
+**La meta no es construir un clasificador de falsas alarmas.** El clasificador es un medio para lograr una de estas metas.
 
 ::: {.notes}
 Son metas propuestas para discutir, no resultados observados. Para medirlas harían falta indicadores de tiempos, recursos y atención real.
@@ -123,13 +123,16 @@ La predicción de riesgo individual permite priorizar casos; un pronóstico agre
 
 ## Del score al impacto
 
-```{mermaid}
-flowchart LR
- A[Reporte] --> B[Score de riesgo]
- B --> C[Priorización]
- C --> D[Verificación]
- D --> E[Decisión operativa]
- E --> F[Resultados públicos]
+```{=html}
+<style>
+.flujo { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4em; font-size:.75em; }
+.flujo .caja { border:2px solid #ecbb9a; background:#fdf4f0; border-radius:8px; padding:.35em .75em; }
+.flujo .flecha { color:#c0715a; font-weight:bold; }
+.flujo .columna { display:flex; flex-direction:column; gap:.4em; }
+</style>
+<div class="flujo">
+<span class="caja">Reporte</span><span class="flecha">→</span><span class="caja">Score de riesgo</span><span class="flecha">→</span><span class="caja">Priorización</span><span class="flecha">→</span><span class="caja">Verificación</span><span class="flecha">→</span><span class="caja">Decisión operativa</span><span class="flecha">→</span><span class="caja">Resultados públicos</span>
+</div>
 ```
 
 Cada eslabón requiere supuestos y evaluación. Un modelo preciso no demuestra que la intervención funcione.
@@ -138,7 +141,7 @@ Cada eslabón requiere supuestos y evaluación. Un modelo preciso no demuestra q
 
 ## ¿Qué es la formulación analítica?
 
-Es traducir una necesidad de decisión en una tarea que pueda resolverse y evaluarse con datos.
+Una vez definida la decisión, el siguiente paso es traducirla en una tarea que pueda resolverse y evaluarse con datos.
 
 > Cada año, al recibir nuevas imágenes aéreas de Baltimore, identificar las 1,000 propiedades con mayor riesgo de daño estructural en techos para enviar inspectores.
 
@@ -214,6 +217,8 @@ Mostrar en nb02 cómo se construye la regla a partir del análisis exploratorio.
 
 ## ¿Cómo sabemos si funcionará mañana?
 
+Un buen desempeño en datos conocidos no basta; la evaluación debe imitar el uso real.
+
 - Entrenamiento: aprender patrones.
 - Validación: comparar modelos y ajustar hiperparámetros.
 - Holdout: evaluación final independiente.
@@ -254,11 +259,10 @@ También debemos revisar dependencias entre registros del mismo incidente.
 
 Un reporte puede entrar hoy, pero conocerse su clasificación hasta el cierre.
 
-```{mermaid}
-flowchart LR
- A[Creación del reporte] --> B[Predicción]
- B --> C[Cierre del reporte]
- C --> D[Etiqueta disponible]
+```{=html}
+<div class="flujo">
+<span class="caja">Creación del reporte</span><span class="flecha">→</span><span class="caja">Predicción</span><span class="flecha">→</span><span class="caja">Cierre del reporte</span><span class="flecha">→</span><span class="caja">Etiqueta disponible</span>
+</div>
 ```
 
 Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiqueta ya se conocía.
@@ -304,7 +308,7 @@ Al bajar el umbral se seleccionan más entidades: no disminuye la cobertura, per
 
 ## Del score a una acción
 
-No necesitamos fijar siempre un umbral de 0.5.
+No siempre necesitamos un umbral fijo, como 0.5.
 
 - Ordenamos los reportes por score.
 - Seleccionamos los primeros $k$.
@@ -364,7 +368,7 @@ P es el total de positivos del periodo. Supone al menos k reportes y P>0; si no,
 - Tenemos capacidad para $k = 5$ inspecciones
 - Ordenamos por score y asignamos las primeras 5
 
-| entidad | score | k | ¿Riesgo real? |
+| Entidad | Score | ¿Seleccionada (top-5)? | ¿Riesgo real? |
 |---|---|---|---|
 | 35 | 0.70 | **Sí** | No |
 | 98 | 0.68 | **Sí** | **Sí** ✅ |
@@ -373,9 +377,11 @@ P es el total de positivos del periodo. Supone al menos k reportes y P>0; si no,
 | 3 | 0.20 | **Sí** | No |
 | 1 | 0.19 | No | No |
 | 2 | 0.18 | No | No |
-| 15 | 0.17 | No | Sí ❌ |
-| 24 | 0.15 | No | Sí ❌ |
+| 15 | 0.17 | No | Sí ❌ (no detectada) |
+| 24 | 0.15 | No | Sí ❌ (no detectada) |
 | 190 | 0.00 | No | No |
+
+✅ = riesgo real detectado · ❌ = riesgo real que no seleccionamos
 
 ## Eficiencia@k y cobertura@k
 
@@ -438,20 +444,10 @@ El sesgo puede originarse en el problema, la etiqueta, los datos, el modelo o la
 
 ## Un sistema reproducible, no solo un modelo
 
-```{mermaid}
-%%| fig-width: 7
-%%| fig-height: 4.5
-flowchart TD
- A["Descarga · t01_download_data.sh"] --> B["data/raw · CSV"]
- B --> C
- subgraph DB["DuckDB · t02_build_db.sh"]
- C["t01_raw.sql"] --> D["t02_clean.sql"] --> E["t03_modelado.sql"]
- end
- E --> F["src/emer_ml · acceso a datos"]
- F --> G["nb01–02 · perfilado y EDA"]
- F --> H["nb03–04 · modelado y evaluación"]
- G --> I["Quarto · documentación"]
- H --> I
+```{=html}
+<div class="flujo">
+<span class="caja">Descarga<br><small>t01_download_data.sh</small></span><span class="flecha">→</span><span class="caja">data/raw<br><small>CSV</small></span><span class="flecha">→</span><span class="caja">DuckDB<br><small>t02_build_db.sh: raw → clean → modelado</small></span><span class="flecha">→</span><span class="caja">src/emer_ml<br><small>acceso a datos</small></span><span class="flecha">→</span><div class="columna"><span class="caja">nb01–02 · perfilado y EDA</span><span class="caja">nb03–04 · modelado y evaluación</span></div><span class="flecha">→</span><span class="caja">Quarto<br><small>documentación</small></span>
+</div>
 ```
 
 - `pipelines/` y `sql/`: descarga y transformación.
@@ -463,10 +459,10 @@ flowchart TD
 | Notebook | Pregunta | Tiempo |
 |---|---|---:|
 | Arquitectura y entorno | ¿De dónde vienen los datos? | 8 min |
-| [nb01](notebooks/nb01_perfilado_variables.html) | ¿Son utilizables los datos? | 7 min |
-| [nb02](notebooks/nb02_analisis_grafico.html) | ¿Qué patrones encontramos? | 10 min |
-| [nb03](notebooks/nb03_aprendizaje_supervisado_cv.html) | ¿Cómo evitamos fugas? | 15 min |
-| [nb04](notebooks/nb04_aprendizaje_supervisado_temporal.html) | ¿Generaliza hacia el futuro? | 15 min |
+| nb01 · perfilado de variables | ¿Son utilizables los datos? | 7 min |
+| nb02 · análisis gráfico | ¿Qué patrones encontramos? | 10 min |
+| nb03 · validación cruzada | ¿Cómo evitamos fugas? | 15 min |
+| nb04 · validación temporal | ¿Generaliza hacia el futuro? | 15 min |
 | Discusión | ¿Recomendaríamos usar el modelo? | 5 min |
 
 ::: {.notes}
