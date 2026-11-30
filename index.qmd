@@ -343,6 +343,27 @@ Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiquet
 
 ![](docs/imgs/plot1_base.png)
 
+## Score, umbral y clasificación
+
+- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
+
+![](docs/imgs/plot1_thresh05.png)
+
+## Score, umbral y clasificación
+
+- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
+
+![](docs/imgs/plot1_thresh03.png)
+
+## Score, umbral y clasificación
+
+- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
+
+![](docs/imgs/plot1_thresh07.png)
+
 
 ## Del score a una acción
 
