@@ -11,5 +11,10 @@ dependencies = [
     "pandas>=3.1.1",
 ]
 
+# Para cargar las propias paqueterías del proyecto
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-
+[tool.hatch.build.targets.wheel]
+packages = ["src/emer_ml"]
