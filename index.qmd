@@ -178,7 +178,7 @@ Usaremos un escenario didáctico de verificación con cámaras y capacidad de 10
 
 # Del problema a la decisión {background-color="#fdede8"}
 
-## Scoping orientado a la acción
+## *Scoping* orientado a la acción
 
 ### *Proceso de definir el alcance de un proyecto junto con quienes conocen el problema, toman decisiones y reciben sus consecuencias*
 
@@ -190,12 +190,12 @@ Una meta debe de ser **concreta, específica y medible**
 
 | Meta | Definición | Ejemplo |
 |---|---|---|
-| Eficiencia | Lograr resultados usando mejor los recursos | C5: reducir recursos consumidos por falsas alarmas |
-| Efectividad | Alcanzar el resultado público deseado | Baltimore: reducir daños estructurales |
+| Eficiencia | Lograr resultados usando mejor los recursos | Reducir el tiempo de recorrido de los inspectores. |
+| Efectividad | Alcanzar el resultado público deseado | Reducir daños estructurales |
 | Equidad | Considerar cómo se distribuyen beneficios, cargas y errores | No excluir zonas vulnerables de la atención |
 
 
-**La meta no es construir un clasificador de falsas alarmas.** El clasificador es un medio para lograr una de estas metas.
+**La meta del proyecto no es construir un clasificador para encontrar los techos dañados**, el clasificador es un medio para lograr una de estas metas.
 
 ::: {.notes}
 Son metas propuestas para discutir, no resultados observados. Para medirlas harían falta indicadores de tiempos, recursos y atención real.
@@ -206,21 +206,24 @@ Son metas propuestas para discutir, no resultados observados. Para medirlas har�
 - Una **acción** es una intervención que la organización tiene capacidad y autoridad para ejecutar.
 - Baltimore: enviar inspectores a propiedades priorizadas.
 - C5: priorizar reportes para verificación complementaria con cámaras.
-- Mantener los protocolos de atención de emergencias.
-- Incorporar la información de verificación a la decisión del operador.
+- Estudiantes: proporcionar ayuda personalizada a estudiantes con riesgo de no graduarse.
+- Fugas: darle mantenimiento a las tuberías.
+
+## 3. Datos 
+
+Para diseñar un proyecto de machine learning, necesitamos identificar:
+
+- **Fuentes de datos:** ¿de dónde proviene la información?
+- **Cobertura temporal y geográfica:** ¿qué periodos y poblaciones representan los datos?
+- **Calidad de los datos:** ¿existen valores faltantes, errores o inconsistencias?
+- **Representatividad y sesgos:** ¿quiénes están representados y quiénes quedan fuera?
+
+**Tener datos disponibles no significa tener los datos necesarios para resolver el problema.**
+
+## 4. Análisis
 
 
-## 3. Datos, análisis y ética
-
-| Componente | Caso C5 |
-|---|---|
-| Datos | Registros administrativos de emergencias |
-| Análisis | Estimar el riesgo de cierre como falsa alarma |
-| Ética | Privacidad, errores, cobertura de cámaras y diferencias territoriales |
-
-> ¿Qué información necesitamos para tomar la decisión y qué información existe realmente en ese momento?
-
-## ¿Qué tipo de análisis necesitamos?
+### ¿Qué tipo de análisis necesitamos?
 
 | Tipo | Pregunta | Ejemplo |
 |---|---|---|
@@ -245,7 +248,6 @@ Una vez definida la decisión, el siguiente paso es traducirla en una tarea que 
 - **Resultado:** daño estructural.
 - **Acción y capacidad:** inspeccionar 1,000 propiedades.
 
-El mismo esquema sirve para definir el caso C5.
 
 ## Elementos de un problema supervisado
 
@@ -274,80 +276,106 @@ Mostrar en nb02 cómo se construye la regla a partir del análisis exploratorio.
 
 # Evaluar como si estuviéramos en producción {background-color="#fdede8"}
 
-## ¿Cómo sabemos si funcionará mañana?
+## Evaluación y generalización
 
-Un buen desempeño en datos conocidos no basta; la evaluación debe imitar el uso real.
+**Generalizar** significa que el modelo conserva un desempeño útil
+en datos no vistos durante el entrenamiento.
 
 - Entrenamiento: aprender patrones.
 - Validación: comparar modelos y ajustar hiperparámetros.
+- Prueba: estimar el desempeño en datos no utilizados previamente.
 
-La partición debe representar cómo se usará el modelo.
+Un buen desempeño en datos conocidos no garantiza un buen
+desempeño en producción.
+
+
+## Validación cruzada
+
+La validación cruzada permite evaluar la capacidad de generalización
+del modelo mediante distintas particiones de entrenamiento y validación.
+
+![](docs/imgs/grid_search_cross_validation.png)
+
+**Pero ¿qué pasa cuando los datos tienen un fuerte componente temporal?**
+
+
+## Validación temporal: 
+### ¿cómo sabemos si funcionará mañana?
+
+La validación cruzada convencional puede permitir que el modelo
+aprenda del futuro para predecir el pasado.
+
+La evaluación debe reproducir las condiciones reales de predicción:
+
+- Entrenar con información del pasado.
+- Validar con observaciones posteriores.
+- Respetar el orden cronológico de los datos.
 
 ![](docs/imgs/temporal_holdouts.png){width="80%"}
 
 
-## Validación cruzada y generalización
-
-**Generalizar** significa que el modelo conserva un desempeño útil en casos no vistos durante el entrenamiento.
-
-
-![](docs/imgs/grid_search_cross_validation.png)
-
-La estrategia depende de cómo se utilizará el modelo.
-
 ## Tres formas de data leakage
 
-Una fuga de información ocurre cuando el modelo o el proceso de evaluación utiliza información que no estaría disponible en el uso previsto. 
-
-- Puede sobreestimar el desempeño.
+Una fuga de información ocurre cuando el modelo o el proceso
+de evaluación utiliza información que no estaría disponible
+en las condiciones reales de predicción.
 
 | Fuga | Ejemplo | Prevención |
 |---|---|---|
-| Etiqueta | Usar `codigo_cierre` | Excluir información futura |
+| Etiqueta | Usar `codigo_cierre` como predictor | Excluir información no disponible al predecir |
 | Preprocesamiento | Codificar categorías con etiquetas de validación | Ajustar dentro del `Pipeline` |
 | Temporal | Entrenar con reportes posteriores a la prueba | Cortes cronológicos |
 
-También debemos revisar dependencias entre registros del mismo incidente.
+También debemos revisar las dependencias entre registros
+del mismo incidente.
+
 
 ## El tiempo de la etiqueta importa
 
-Un reporte puede entrar hoy, pero conocerse su clasificación hasta el cierre.
+Respetar el orden cronológico de los registros no es suficiente. Se debe de respetar el momento en el que la etiqueta se conoce y está disponible para su uso en el entrenamiento.
 
+Un reporte puede entrar hoy, pero conocerse su clasificación
+hasta el cierre.
 
-- Creación del reporte
-- Predicción
-- Cierre del reporte
-- Etiqueta disponible
+- Creación del reporte.
+- Predicción.
+- Cierre del reporte.
+- Etiqueta disponible.
 
-Para entrenar en una fecha de corte, solo podemos utilizar reportes cuya etiqueta ya se conocía.
-
+**Para entrenar en una fecha de corte, solo podemos utilizar
+reportes cuya etiqueta ya se conocía en ese momento.**
 
 # Métricas para tomar decisiones {background-color="#fdede8"}
 
+
+
+
+
+
 ## Score, umbral y clasificación
 
-- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **score** representa qué tan seguro está el modelo de que una observación pertenece a la clase positiva.
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
 ![](docs/imgs/plot1_base.png)
 
 ## Score, umbral y clasificación
 
-- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **score** representa qué tan seguro está el modelo de que una observación pertenece a la clase positiva.
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
 ![](docs/imgs/plot2_thresh05.png)
 
 ## Score, umbral y clasificación
 
-- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **score** representa qué tan seguro está el modelo de que una observación pertenece a la clase positiva. 
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
 ![](docs/imgs/plot3_thresh03.png)
 
 ## Score, umbral y clasificación
 
-- Un **score** expresa el riesgo estimado o la prioridad relativa de una entidad. 
+- Un **score** representa qué tan seguro está el modelo de que una observación pertenece a la clase positiva.
 - Un **umbral** convierte el score en una clasificación: si el score es igual o superior al umbral, se clasifica como positivo; en otro caso, como negativo.
 
 ![](docs/imgs/plot4_thresh07.png)
@@ -363,11 +391,36 @@ No siempre necesitamos un umbral fijo, como 0.5.
 
 En el ejercicio: $k=100$ verificaciones por semana.
 
-::: {.notes}
-15 min para este bloque. Un umbral fijo puede generar una cantidad variable de reportes seleccionados. El ranking top-k permite evaluar una capacidad fija, aunque para uso en tiempo real hace falta una regla secuencial.
-:::
-
 ## Matriz de confusión: ¿qué errores importan?
+
+
+
+:::: {.columns}
+::: {.column style="width:48%; font-size: 0.68em;"}
+
+*Con umbral = 0.5*
+
+|  id | score | etiqueta real | predicción |
+|----:|------:|:-------------:|:----------:|
+| 168 | 0.995 | 1 | **1** ✓ |
+| 132 | 0.966 | 1 | **1** ✓ |
+| 170 | 0.782 | 0 | **1** ✗ |
+| 128 | 0.753 | 1 | **1** ✓ |
+| 159 | 0.589 | 0 | **1** ✗ |
+| 117 | 0.336 | 1 | 0 ✗ |
+| 104 | 0.334 | 0 | 0 ✓ |
+| 147 | 0.318 | 0 | 0 ✓ |
+| 184 | 0.223 | 1 | 0 ✗ |
+| 128 | 0.201 | 0 | 0 ✓ |
+| 121 | 0.124 | 0 | 0 ✓ |
+| 148 | 0.017 | 0 | 0 ✓ |
+
+
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column style="width:48%; font-size: 0.68em;"}
 
 Resume la comparación entre una decisión de selección y la etiqueta observada.
 
@@ -376,7 +429,11 @@ Resume la comparación entre una decisión de selección y la etiqueta observada
 - Un falso positivo consume capacidad de verificación. 
 - Un falso negativo deja una falsa alarma fuera de la lista priorizada.
 
-**No seleccionado** no significa que el reporte deje de recibir atención.
+
+
+:::
+::::
+
 
 ## Métricas de clasificación
 
@@ -410,7 +467,6 @@ P es el total de positivos del periodo. Supone al menos k reportes y P>0; si no,
 ## Escenario: techos con daño estructural
 
 - Son $n = 10$ casas evaluadas, tenemos capacidad para $k = 5$ inspecciones
-- Ordenamos por score y asignamos las primeras 5
 
 | Entidad | Score | ¿Seleccionada (top-5)? | ¿Riesgo real? |
 |---|---|---|---|
