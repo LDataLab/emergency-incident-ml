@@ -2,9 +2,13 @@
 
 Proyecto de machine learning sobre los incidentes de emergencia reportados en la Ciudad de México entre diciembre de 2021 y febrero de 2024. El flujo descarga los datos, los carga en DuckDB, los limpia, prepara una tabla para modelado y los analiza en notebooks. Los resultados se presentan en una presentación de Quarto.
 
-- [Presentación:](https://ldatalab.github.io/emergency-incident-ml/)
+
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ORG/REPO)
+
+
+- [Presentación del taller](https://ldatalab.github.io/emergency-incident-ml/)
+
 
 ## Contenido del repositorio
 
@@ -158,3 +162,8 @@ Actualizar todos los grupos:
 ```
 uv sync --all-groups
 ```
+
+
+Este material fue adaptado para **La Escuela de Machine Learning - Honduras**: 
+
+[https://machine-learning-honduras.org/](https://machine-learning-honduras.org/)
