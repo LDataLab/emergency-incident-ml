@@ -1,0 +1,38 @@
+{
+    "name": "Emergency Incident ML",
+    "image": "mcr.microsoft.com/devcontainers/python:3.12",
+    "remoteUser": "vscode",
+
+    "remoteEnv": {
+        "DB": "${containerWorkspaceFolder}/data/db/emergencias.duckdb",
+        "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}"
+    },
+
+    "postCreateCommand": "pip install uv && uv python install 3.14 && uv sync --locked && uv tool install duckdb-cli && mkdir -p data/raw data/db",
+
+    "waitFor": "postCreateCommand",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+                "python.terminal.activateEnvironment": true,
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+
+    "forwardPorts": [8888],
+
+    "portsAttributes": {
+        "8888": {
+            "label": "JupyterLab",
+            "onAutoForward": "notify"
+        }
+    }
+}
