@@ -182,7 +182,7 @@ Usaremos un escenario didáctico de verificación con cámaras y capacidad de 10
 
 ### *Proceso de definir el alcance de un proyecto junto con quienes conocen el problema, toman decisiones y reciben sus consecuencias*
 
-![](docs/imgs/proceso_scoping_scopeaton.png)
+![Traducción de diapositiva de DSSG](docs/imgs/proceso_scoping_scopeaton.png)
 
 ## 1. Metas: ¿qué queremos cambiar?
 

@@ -4,10 +4,9 @@ Proyecto de machine learning sobre los incidentes de emergencia reportados en la
 
 
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ORG/REPO)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/LDataLab/emergency-incident-ml)
 
-
-- [Presentación del taller](https://ldatalab.github.io/emergency-incident-ml/)
+[![Presentación del taller](https://img.shields.io/badge/Presentación_del_taller-2563EB?style=for-the-badge&logo=quarto&logoColor=white)](https://ldatalab.github.io/emergency-incident-ml/)
 
 
 ## Contenido del repositorio
